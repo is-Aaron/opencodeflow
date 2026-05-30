@@ -1,0 +1,2 @@
+# This file keeps the data directory in git while ignoring all its contents
+# The data directory stores runtime-generated session history and workflow execution data
