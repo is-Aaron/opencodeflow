@@ -1,0 +1,63 @@
+{
+  "compilerOptions": {
+    // =========================================================================
+    // 基础配置
+    // =========================================================================
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022"],
+    "moduleResolution": "bundler",
+
+    // =========================================================================
+    // 严格类型检查
+    // 启用所有严格模式选项以提高类型安全性
+    // =========================================================================
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "useUnknownInCatchVariables": true,
+    "alwaysStrict": true,
+
+    // =========================================================================
+    // 额外的代码质量检查
+    // 这些选项帮助捕获潜在的运行时错误
+    // =========================================================================
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    // 启用后，数组和对象索引访问会返回 T | undefined
+    // 这有助于防止越界访问错误
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": false,
+
+    // =========================================================================
+    // 模块互操作
+    // 确保与 CommonJS 和 ESM 模块的兼容性
+    // =========================================================================
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+
+    // =========================================================================
+    // 输出配置
+    // =========================================================================
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+
+    // =========================================================================
+    // 性能优化
+    // =========================================================================
+    // 跳过库检查以提高编译速度
+    "skipLibCheck": true
+  }
+}

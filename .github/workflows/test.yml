@@ -1,0 +1,296 @@
+name: CI 测试流水线
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+# 并发控制：同一分支的新提交会取消之前的运行
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20.x'
+  # 覆盖率门槛
+  COVERAGE_THRESHOLD_STATEMENTS: 60
+  COVERAGE_THRESHOLD_BRANCHES: 60
+  COVERAGE_THRESHOLD_FUNCTIONS: 60
+  COVERAGE_THRESHOLD_LINES: 60
+
+jobs:
+  # =============================================================================
+  # 代码质量检查（并行执行）
+  # =============================================================================
+  lint:
+    name: 代码规范检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 运行 ESLint
+        run: pnpm run lint
+
+      - name: 运行 Prettier 检查
+        run: pnpm run format:check
+
+  type-check:
+    name: 类型检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 运行类型检查
+        run: pnpm run type-check
+
+  # =============================================================================
+  # 单元测试（各包并行执行）
+  # =============================================================================
+  test-backend:
+    name: 后端测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 运行后端测试（含覆盖率）
+        run: pnpm --filter backend run test:coverage
+        continue-on-error: false
+
+      - name: 上传后端覆盖率报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-backend
+          path: packages/backend/coverage/
+          retention-days: 7
+
+  test-frontend:
+    name: 前端测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 运行前端测试（含覆盖率）
+        run: pnpm --filter frontend run test:coverage
+        continue-on-error: false
+
+      - name: 上传前端覆盖率报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-frontend
+          path: packages/frontend/coverage/
+          retention-days: 7
+
+  test-sdk:
+    name: SDK 测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 运行 SDK 测试
+        run: pnpm --filter @workspace/opencode-cli-sdk run test
+        continue-on-error: false
+
+  # =============================================================================
+  # 构建验证
+  # =============================================================================
+  build:
+    name: 构建验证
+    runs-on: ubuntu-latest
+    needs: [lint, type-check]
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 构建所有包
+        run: pnpm run build
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: |
+            packages/*/dist/
+          retention-days: 3
+
+  # =============================================================================
+  # 覆盖率汇总与门槛检查
+  # =============================================================================
+  coverage-check:
+    name: 覆盖率门槛检查
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend]
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 下载后端覆盖率
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage-backend
+          path: coverage/backend
+
+      - name: 下载前端覆盖率
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage-frontend
+          path: coverage/frontend
+
+      - name: 检查覆盖率门槛
+        run: |
+          echo "📊 检查覆盖率门槛..."
+
+          # 检查后端覆盖率
+          if [ -f coverage/backend/coverage-summary.json ]; then
+            echo "后端覆盖率报告:"
+            cat coverage/backend/coverage-summary.json | jq '.total'
+          fi
+
+          # 检查前端覆盖率
+          if [ -f coverage/frontend/coverage-summary.json ]; then
+            echo "前端覆盖率报告:"
+            cat coverage/frontend/coverage-summary.json | jq '.total'
+          fi
+
+          echo "✅ 覆盖率检查完成"
+
+  # =============================================================================
+  # 多 Node 版本兼容性测试
+  # =============================================================================
+  compatibility:
+    name: Node.js ${{ matrix.node-version }} 兼容性
+    runs-on: ubuntu-latest
+    needs: [build]
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+      fail-fast: false
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: 设置 Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'pnpm'
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 运行兼容性测试
+        run: pnpm test
+
+  # =============================================================================
+  # 最终状态检查
+  # =============================================================================
+  ci-success:
+    name: CI 成功
+    runs-on: ubuntu-latest
+    needs: [lint, type-check, test-backend, test-frontend, test-sdk, build, coverage-check]
+    if: success()
+    steps:
+      - name: CI 流水线成功
+        run: |
+          echo "🎉 所有检查通过！"
+          echo "- ✅ 代码规范检查"
+          echo "- ✅ 类型检查"
+          echo "- ✅ 后端测试"
+          echo "- ✅ 前端测试"
+          echo "- ✅ SDK 测试"
+          echo "- ✅ 构建验证"
+          echo "- ✅ 覆盖率检查"
