@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "type": "opencode-cli-node",
+  "node": {
+    "id": "example-node-1",
+    "name": "代码分析节点",
+    "type": "opencodeCli",
+    "config": {
+      "workingDirectory": "/workspace",
+      "model": "minimax/MiniMax-M2.7",
+      "timeout": 300000,
+      "prompt": "分析这个文件的代码质量，包括：\n1. 代码复杂度\n2. 潜在的性能问题\n3. 安全漏洞\n4. 改进建议",
+      "fileReferences": [
+        {
+          "path": "src/index.ts",
+          "description": "主入口文件",
+          "isMedia": false
+        }
+      ]
+    },
+    "position": {
+      "x": 100,
+      "y": 100
+    }
+  },
+  "exportedAt": "2026-01-25T12:00:00.000Z"
+}

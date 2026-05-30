@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "type": "opencode-cli-node",
+  "node": {
+    "id": "example-node-2",
+    "name": "ES6+ 重构节点",
+    "type": "opencodeCli",
+    "config": {
+      "workingDirectory": "/workspace",
+      "model": "minimax/MiniMax-M2.7",
+      "timeout": 300000,
+      "prompt": "将此代码重构为现代 ES6+ 语法，包括：\n1. 使用 const/let 替代 var\n2. 使用箭头函数\n3. 使用模板字符串\n4. 使用解构赋值\n5. 使用 async/await",
+      "fileReferences": [
+        {
+          "path": "src/legacy.js",
+          "description": "待重构的老代码",
+          "isMedia": false
+        }
+      ]
+    },
+    "position": {
+      "x": 200,
+      "y": 200
+    }
+  },
+  "exportedAt": "2026-01-25T12:00:00.000Z"
+}

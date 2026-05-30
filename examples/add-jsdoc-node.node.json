@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "type": "opencode-cli-node",
+  "node": {
+    "id": "example-node-3",
+    "name": "添加 JSDoc 注释节点",
+    "type": "opencodeCli",
+    "config": {
+      "workingDirectory": "/workspace",
+      "model": "minimax/MiniMax-M2.7",
+      "timeout": 300000,
+      "prompt": "为此文件中的所有函数和类添加完整的 JSDoc 注释，包括：\n1. 函数说明\n2. 参数说明和类型\n3. 返回值说明\n4. 使用示例（如果是公共 API）",
+      "fileReferences": [
+        {
+          "path": "src/utils.ts",
+          "description": "工具函数库",
+          "isMedia": false
+        }
+      ]
+    },
+    "position": {
+      "x": 300,
+      "y": 300
+    }
+  },
+  "exportedAt": "2026-01-25T12:00:00.000Z"
+}
