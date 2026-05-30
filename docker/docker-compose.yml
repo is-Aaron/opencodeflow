@@ -1,0 +1,297 @@
+# =============================================================================
+# OpenCodeflow - Docker Compose Production Configuration
+#
+# 要求：Docker Compose v2.22+（condition: service_completed_successfully）
+#
+# 服务架构：
+#   frontend     : nginx 静态文件服务 + API 反向代理（端口 80）
+#   backend      : Node.js Express API 服务（端口 8934）
+#   code-server  : 网页版 VS Code 文件编辑器（端口 3000，OpenVSCode Server）
+#
+# 使用方式（从项目根目录执行）：
+#   启动所有服务:        docker compose -f docker/docker-compose.yml up -d
+#   重新构建并启动:      docker compose -f docker/docker-compose.yml up -d --build
+#   查看日志:            docker compose -f docker/docker-compose.yml logs -f
+#   查看特定服务日志:    docker compose -f docker/docker-compose.yml logs -f backend
+#   停止所有服务:        docker compose -f docker/docker-compose.yml down
+#   停止并删除数据卷:    docker compose -f docker/docker-compose.yml down -v
+#
+# 环境变量：
+#   - 项目根目录 .env 通过 env_file 注入 backend 容器，程序统一从 .env 管理
+#   - 端口等 compose 变量由根目录 .env 或 --env-file 传入（docker_start.sh 会 source）
+#   FRONTEND_PORT          - 前端映射端口（默认 80）
+#   BACKEND_PORT           - 后端映射端口（默认 8934）
+#   CODE_SERVER_PORT           - code-server 映射端口（默认 3000），传入前端构建
+#   DB_PORT                - MySQL 映射端口（默认 3306）
+#   CORS_ORIGINS           - 允许的 CORS 来源（逗号分隔，需包含前端实际 URL）
+#   NODE_ENV               - Node.js 环境（默认 production）
+#   DB_PASSWORD            - MySQL opencodeflow 用户密码（默认 opencodeflow）。db-ensure-user 幂等同步
+#   MYSQL_ROOT_PASSWORD    - MySQL root 密码（默认 rootpassword）
+#   WORKFLOW_RESOURCES_DIR - 工作流 workspace 宿主机目录（默认 ../resources，即项目根/resources，
+#                            与 devcontainer backend 的 path.join(cwd,'resources') 一致）。
+#                            若为绝对路径，Executor 也直接使用；否则从 backend 容器 inspect 获取
+#   EXECUTOR_IMAGE               - 工作流执行器镜像名（默认 opencodeflow-executor）
+#   EXECUTOR_VOLUMES_FROM_CONTAINER - backend 容器名（用于 inspect 获取 /app/resources 宿主机路径，默认 opencodeflow-backend）
+# =============================================================================
+
+services:
+  # ===========================================================================
+  # Frontend - nginx 静态文件服务
+  # ===========================================================================
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: frontend
+      args:
+        CODE_SERVER_PORT: ${CODE_SERVER_PORT:-3000}
+    container_name: opencodeflow-frontend
+    ports:
+      - '${FRONTEND_PORT:-80}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - opencodeflow-net
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:80/']
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+
+  # ===========================================================================
+  # DB Ensure User - 幂等创建/更新 opencodeflow 用户（解决已有数据卷时密码不一致）
+  # 首次 init 时 MySQL 会创建用户；已有卷时需本服务保证用户与 .env 中 DB_PASSWORD 一致
+  # ===========================================================================
+  db-ensure-user:
+    image: mysql:8.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      DB_PASSWORD: ${DB_PASSWORD:-opencodeflow}
+    entrypoint: []
+    command: ['sh', '/scripts/ensure-opencodeflow-user.sh']
+    volumes:
+      - ./scripts/ensure-opencodeflow-user.sh:/scripts/ensure-opencodeflow-user.sh:ro
+    # 与 mysql 共享网络，用 localhost 连接，避免跨容器 DNS 解析失败
+    network_mode: service:mysql
+    restart: 'no'
+
+  # ===========================================================================
+  # DB Migrate - 迁移脚本（MySQL 就绪后执行，幂等可重复跑）
+  # initdb.d 仅在数据卷首次初始化时执行，已有库需通过此服务补充迁移
+  # ===========================================================================
+  db-migrate:
+    image: mysql:8.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      db-ensure-user:
+        condition: service_completed_successfully
+    environment:
+      MYSQL_PWD: ${DB_PASSWORD:-opencodeflow}
+    entrypoint: []
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        for f in $$(find /migrations -maxdepth 1 -name '*.sql' -print 2>/dev/null | sort); do
+          echo "[db-migrate] $$f" && mysql -h 127.0.0.1 -uopencodeflow opencodeflow < "$$f"
+        done
+        echo "[db-migrate] Done"
+    volumes:
+      - ../packages/backend/src/db/migrations:/migrations:ro
+    network_mode: service:mysql
+    restart: 'no'
+
+  # ===========================================================================
+  # MySQL - 工作流存储
+  # ===========================================================================
+  mysql:
+    image: mysql:8.0
+    container_name: opencodeflow-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: opencodeflow
+      MYSQL_USER: opencodeflow
+      MYSQL_PASSWORD: ${DB_PASSWORD:-opencodeflow}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 使用 backend migrations 作为唯一数据源，避免重复维护
+      - ../packages/backend/src/db/migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - '${DB_PORT:-3306}:3306'
+    networks:
+      - opencodeflow-net
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    healthcheck:
+      test: ['CMD-SHELL', 'mysqladmin ping -h localhost -uroot -p$${MYSQL_ROOT_PASSWORD} || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  # ===========================================================================
+  # Executor - 工作流执行器镜像（仅构建，启动后立即退出）
+  #
+  # 供 backend 通过 docker run 创建执行容器。不作为常驻服务运行。
+  # ===========================================================================
+  executor:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: executor
+    image: opencodeflow-executor
+    command: ['true']
+    restart: 'no'
+
+  # ===========================================================================
+  # Robot - Raccoon image (requirement clarification assistant)
+  #
+  # Build only, exits immediately. Backend uses docker run for chat containers.
+  # ===========================================================================
+  robot:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: robot
+    image: opencodeflow-robot
+    command: ['true']
+    restart: 'no'
+
+  # ===========================================================================
+  # Backend - Node.js Express API
+  #
+  # Docker 调用：挂载宿主机 /var/run/docker.sock，后端可调用宿主机 Docker（创建/管理容器等）。
+  # 安全提示：挂载 socket 即授予容器内进程等同于宿主机 root 的 Docker 控制权，仅限可信环境。
+  # ===========================================================================
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: backend
+    container_name: opencodeflow-backend
+    ports:
+      - '${BACKEND_PORT:-8934}:8934'
+    depends_on:
+      mysql:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+      executor:
+        condition: service_completed_successfully
+    env_file:
+      - ../.env
+    environment:
+      # Docker 网络专用覆盖（.env 中为 localhost，容器内需用服务名）
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      # 工作流 workspace 根目录，必须与 volume 挂载点一致，Code Server 才能正确打开
+      - WORKFLOW_WORKSPACES_BASE=/app/resources
+      # 工作流执行器：镜像名、resources 挂载路径、backend 容器名（用于获取宿主机路径）
+      - EXECUTOR_IMAGE=${EXECUTOR_IMAGE:-opencodeflow-executor}
+      - EXECUTOR_VOLUMES_FROM_CONTAINER=${EXECUTOR_VOLUMES_FROM_CONTAINER:-opencodeflow-backend}
+    volumes:
+      # 持久化后端数据目录（会话历史等）
+      - backend-data:/app/packages/backend/data
+      # 宿主机共享资源目录（backend 与 code-server 必须挂载同一路径才能正确打开 workspace）
+      # 默认使用项目根/resources，与 devcontainer 本地开发时 path.join(cwd,'resources') 一致
+      - ${WORKFLOW_RESOURCES_DIR:-../resources}:/app/resources
+      # 挂载宿主机 Docker socket，使容器内可调用宿主机 Docker daemon
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    networks:
+      - opencodeflow-net
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8934/health']
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    stop_grace_period: 35s
+
+  # ===========================================================================
+  # Code Server - 网页版 VS Code 文件编辑器（OpenVSCode Server）
+  #
+  # 使用 Gitpod 维护的 OpenVSCode Server，与 GitHub Codespaces 同架构。
+  # 提供完整的 VS Code 浏览器体验（含终端、扩展、语言支持等）。
+  # 与现有服务完全独立，通过共享 volume 访问同一批文件。
+  #
+  # 访问方式：浏览器打开，端口由 CODE_SERVER_PORT 配置（默认 3000）
+  # ===========================================================================
+  code-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: code-server
+    container_name: opencodeflow-code-server
+    # init 进程（tini）：正确转发信号 + 回收僵尸子进程（终端会产生子进程）
+    # 对应官方 docker run 示例中的 --init 参数
+    init: true
+    ports:
+      - '${CODE_SERVER_PORT:-3000}:3000'
+    volumes:
+      # 与 backend 完全一致：同一宿主机目录挂载到同一容器内路径 /app/resources
+      - ${WORKFLOW_RESOURCES_DIR:-../resources}:/app/resources
+      # 后端持久化数据目录（会话历史等）
+      - backend-data:/root/workspace/backend-data
+    restart: unless-stopped
+    networks:
+      - opencodeflow-net
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000']
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+# =============================================================================
+# 持久化存储
+# =============================================================================
+volumes:
+  backend-data:
+    driver: local
+  mysql-data:
+    driver: local
+
+# =============================================================================
+# 网络
+# =============================================================================
+# name: opencodeflow-net 确保网络名固定，不随 compose project 前缀变化，便于 Robot 容器加入后访问 backend
+networks:
+  opencodeflow-net:
+    name: opencodeflow-net
+    driver: bridge

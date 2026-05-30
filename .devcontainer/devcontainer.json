@@ -1,0 +1,168 @@
+{
+  "name": "OpenCodeflow - Full Stack TypeScript",
+  // GID 988 为宿主机 docker 组；若权限不足，可用 stat -c '%g' /var/run/docker.sock 查看并替换
+  // host.docker.internal: 从容器访问宿主机服务（如宿主机上监听的 :28143）；Linux 需 host-gateway
+  "runArgs": ["--group-add", "988", "--add-host=host.docker.internal:host-gateway"],
+
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+
+  // 配置卷挂载以优化 node_modules 性能，并挂载宿主机 Docker socket
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=opencodeflow_node_modules_root,target=/workspace/node_modules,type=volume",
+    "source=opencodeflow_node_modules_frontend,target=/workspace/packages/frontend/node_modules,type=volume",
+    "source=opencodeflow_node_modules_backend,target=/workspace/packages/backend/node_modules,type=volume"
+  ],
+
+  // 配置容器创建后要运行的命令
+  "postCreateCommand": "sudo chown -R node:node /workspace/node_modules /workspace/packages/*/node_modules 2>/dev/null || true && pnpm install",
+
+  // 配置容器启动后要运行的命令
+  "postStartCommand": "echo '🚀 Dev Container 已就绪！OpenCode CLI 已安装 (opencode 命令)，运行 ./scripts/start.sh 启动项目；docker 与 docker compose 可用'",
+
+  // 配置要安装的 VS Code 扩展
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // TypeScript 和 JavaScript
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "usernamehw.errorlens",
+
+        // React 和前端开发
+        "dsznajder.es7-react-js-snippets",
+        "formulahendry.auto-rename-tag",
+        "bradlc.vscode-tailwindcss",
+
+        // Git 工具
+        "eamodio.gitlens",
+        "mhutchie.git-graph",
+
+        // 代码质量
+        "wayou.vscode-todo-highlight",
+
+        // 实用工具
+        "christian-kohler.path-intellisense",
+        "christian-kohler.npm-intellisense",
+        "wix.vscode-import-cost",
+        "ms-vscode.vscode-typescript-next",
+
+        // API 测试
+        "humao.rest-client",
+
+        // Docker 支持
+        "ms-azuretools.vscode-docker",
+
+        // 主题和图标（可选）
+        "pkief.material-icon-theme"
+      ],
+
+      // VS Code 设置
+      "settings": {
+        // 编辑器设置
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "editor.rulers": [100],
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": true,
+
+        // 文件设置
+        "files.eol": "\n",
+        "files.insertFinalNewline": true,
+        "files.trimTrailingWhitespace": true,
+
+        // TypeScript 设置
+        "typescript.updateImportsOnFileMove.enabled": "always",
+        "typescript.preferences.importModuleSpecifier": "relative",
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "javascript.updateImportsOnFileMove.enabled": "always",
+
+        // ESLint 设置
+        "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+        "eslint.workingDirectories": ["packages/frontend", "packages/backend"],
+
+        // Prettier 设置
+        "[javascript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[javascriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[json]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+
+        // 终端设置
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "zsh": {
+            "path": "/bin/zsh"
+          }
+        },
+
+        // 文件排除
+        "files.exclude": {
+          "**/node_modules": true,
+          "**/dist": true,
+          "**/.git": true
+        },
+
+        // 搜索排除
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/dist": true,
+          "**/build": true,
+          "**/.git": true
+        }
+      }
+    }
+  },
+
+  // 转发端口
+  "forwardPorts": [8934, 8173],
+
+  // 端口属性
+  "portsAttributes": {
+    "8934": {
+      "label": "Backend API",
+      "onAutoForward": "silent"
+    },
+    "8173": {
+      "label": "Frontend Dev Server",
+      "onAutoForward": "openBrowserOnce"
+    }
+  },
+
+  // 容器功能（Docker socket 已通过 mounts 手动挂载，无需 docker-outside-of-docker feature）
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // 容器用户
+  "remoteUser": "node",
+
+  // 容器环境变量
+  "containerEnv": {
+    "NODE_ENV": "development",
+    "PORT": "8934",
+    "VITE_API_BASE_URL": "/api",
+    "VITE_DEV_PROXY_TARGET": "http://host.docker.internal:28143"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(*)",
+      "Read(*)",
+      "Read(**/*)",
+      "Write(*)",
+      "Write(**/*)",
+      "WebFetch(*)",
+      "Mcp(*:*)"
+    ],
+    "deny": []
+  },
+  "version": 1,
+  "approvalMode": "unrestricted",
+  "sandbox": {
+    "mode": "disabled",
+    "networkAccess": "enabled"
+  }
+}

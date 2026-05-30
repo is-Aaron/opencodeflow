@@ -1,0 +1,103 @@
+# ===========================================
+# Docker Build Context Ignore
+# 排除不需要的文件以加速构建
+# ===========================================
+
+# Dependencies (will be installed inside container)
+node_modules/
+**/node_modules/
+.pnpm-store/
+package-lock.json
+yarn.lock
+
+# Build outputs (will be built inside container)
+dist/
+build/
+*.tsbuildinfo
+.turbo/
+
+# Version control
+.git/
+.github/
+.gitignore
+
+# Dev container (not needed for production)
+.devcontainer/
+
+# IDE / Editor
+.vscode/
+.opencode/
+.idea/
+*.iml
+*.sw?
+*.swp
+*.swo
+*~
+.vim/
+.history/
+
+# Environment files（.env.example 供 backend 镜像 COPY 为默认 .env；.env.* 排除）
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Testing / Coverage
+coverage/
+*.coverage
+.nyc_output/
+*.lcov
+test-results.json
+html/
+
+# Documentation (not needed at runtime)
+docs/
+*.md
+LICENSE
+
+# 允许 Robot 容器内的 OpenCode agent 访问 Raccoon 工作流规范
+!docs/RACCOON_WORKFLOW_SPEC.md
+
+# 保留预置 Skill 文件夹（包含 SKILL.md，上面的 *.md 规则会误排除）
+!docker/seed-skills/
+!docker/seed-skills/**
+
+# Examples
+examples/
+
+# Scripts (not needed in container)
+scripts/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+.cache/
+.temp/
+tmp/
+
+# Husky hooks
+.husky/
+
+# Prettier / Lint configs (not needed at runtime)
+.prettierrc
+.prettierignore
+commitlint.config.js
+eslint.config.js
+
+# Vitest config (root level)
+vitest.config.ts
+
+# Docker 配置文件（nginx.conf 除外，构建时需要）
+# 注意：不能排除整个 docker/ 目录，其中 nginx.conf 在构建时需要
+docker/Dockerfile
+docker/docker-compose*.yml
+.dockerignore

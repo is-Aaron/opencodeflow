@@ -1,0 +1,11 @@
+{
+  "id": "opencodeflow-backend",
+  "name": "OpenCodeflow Backend",
+  "description": "Load workflow, get active workflow. Used by Raccoon and workflow execution.",
+  "serverConfig": {
+    "type": "remote",
+    "url": "http://opencodeflow-backend:8934/api/mcp",
+    "enabled": true
+  },
+  "tags": ["builtin", "workflow"]
+}

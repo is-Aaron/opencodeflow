@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "opencodeflow-backend": {
+      "type": "streamableHttp",
+      "url": "http://opencodeflow-backend:8934/api/mcp"
+    }
+  }
+}
