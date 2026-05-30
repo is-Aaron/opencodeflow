@@ -1,0 +1,78 @@
+/**
+ * MCP 插件选择器样式（与 Skills、MCP 管理页面统一）
+ * 复用 mcp-modal 作为基础，此处仅定义选择器特有样式
+ */
+
+.mcp-modal.mcp-plugin-selector {
+  min-width: 360px;
+  max-width: 480px;
+}
+
+.mcp-plugin-selector-help {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.mcp-plugin-selector-loading,
+.mcp-plugin-selector-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.mcp-plugin-selector-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mcp-plugin-selector-item {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mcp-plugin-selector-item:hover {
+  background: #f9fafb;
+}
+
+.mcp-plugin-selector-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+}
+
+.mcp-plugin-selector-item input[type='checkbox'] {
+  margin: 0;
+  accent-color: var(--primary-color);
+}
+
+.mcp-plugin-selector-name {
+  font-weight: 500;
+  color: var(--text-color, #1f2937);
+}
+
+.mcp-plugin-selector-badge {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  background: rgba(99, 102, 241, 0.12);
+  border-radius: 4px;
+  color: var(--primary-color);
+  margin-left: 0.25rem;
+}
+
+.mcp-plugin-selector-badge--config {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+
+.mcp-plugin-selector-desc {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-left: 1.75rem;
+}

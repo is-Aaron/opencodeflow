@@ -1,0 +1,251 @@
+/**
+ * 执行状态模块样式
+ */
+
+.exec-section {
+  margin-bottom: 2rem;
+}
+
+.exec-section__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color, #374151);
+  margin: 0 0 1rem;
+}
+
+.exec-running__count {
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.exec-running__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exec-running__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  animation: exec-running-pulse 2s ease-in-out infinite;
+}
+
+@keyframes exec-running-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.exec-running__item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exec-running__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+.exec-running__badge--manual {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.exec-running__name {
+  font-weight: 600;
+  color: var(--text-color, #1f2937);
+}
+
+.exec-running__item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.exec-running__node {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.exec-running__elapsed {
+  margin-left: auto;
+}
+
+/* RunningExecutions 活动区（Execution History 页等）：基础字号 */
+.exec-activity {
+  font-size: 0.85rem;
+}
+
+.exec-activity__section {
+  margin-bottom: 1rem;
+}
+
+.exec-activity__section:last-child {
+  margin-bottom: 0;
+}
+
+.exec-activity__title {
+  cursor: pointer;
+  user-select: none;
+}
+
+.exec-activity__hint,
+.exec-activity__empty {
+  margin: 0;
+  padding: 0.35rem 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.exec-activity__error {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  color: #b91c1c;
+}
+
+.exec-activity__history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* role="presentation"：避免 li 与内层 button 在无障碍树中重复一条可交互项 */
+.exec-activity__history-list-row {
+  margin: 0;
+  padding: 0;
+}
+
+.exec-activity__history-item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.exec-activity__history-item:hover {
+  border-color: #d1d5db;
+  background: #fafafa;
+}
+
+.exec-activity__history-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.exec-activity__history-main {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.exec-activity__history-badge {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+.exec-activity__history-badge--ok {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.exec-activity__history-badge--fail {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.exec-activity__history-name {
+  font-weight: 600;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.exec-activity__history-meta {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+.exec-activity__history-date {
+  font-size: 0.65rem;
+  color: #9ca3af;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exec-activity__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.exec-activity__pager-btn {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+}
+
+.exec-activity__pager-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.exec-activity__pager-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.exec-activity__pager-info {
+  font-size: 0.65rem;
+  color: #6b7280;
+  flex: 1;
+  text-align: center;
+}

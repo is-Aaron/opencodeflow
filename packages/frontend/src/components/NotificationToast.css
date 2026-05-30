@@ -1,0 +1,101 @@
+/* 通知 Toast 容器：固定于右上角，不抢占焦点 */
+.notification-toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 360px;
+  pointer-events: none;
+}
+
+.notification-toast-container > * {
+  pointer-events: auto;
+}
+
+/* 单条 Toast */
+.notification-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--card-bg, #fff);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-left: 4px solid var(--border-color, #e0e0e0);
+}
+
+.notification-toast--success {
+  border-left-color: var(--success-color, #22c55e);
+}
+
+.notification-toast--error {
+  border-left-color: var(--error-color, #ef4444);
+}
+
+.notification-toast--warning {
+  border-left-color: #f59e0b;
+}
+
+.notification-toast--info {
+  border-left-color: var(--primary-color);
+}
+
+.notification-toast__icon {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.notification-toast--success .notification-toast__icon {
+  color: var(--success-color, #22c55e);
+}
+
+.notification-toast--error .notification-toast__icon {
+  color: var(--error-color, #ef4444);
+}
+
+.notification-toast--warning .notification-toast__icon {
+  color: #f59e0b;
+}
+
+.notification-toast--info .notification-toast__icon {
+  color: var(--primary-color);
+}
+
+.notification-toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-toast__title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.notification-toast__message {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.notification-toast__close {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.notification-toast__close:hover {
+  color: var(--text-color, #213547);
+  background: rgba(0, 0, 0, 0.05);
+}

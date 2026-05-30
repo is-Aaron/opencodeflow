@@ -1,0 +1,101 @@
+.start-node {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 2px solid #764ba2;
+  border-radius: 8px;
+  min-width: 120px;
+  text-align: center;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  transition: all 0.2s ease;
+}
+
+.start-node:hover {
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transform: translateY(-1px);
+}
+
+.start-node.selected {
+  border-color: #ffd700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+}
+
+.start-node-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.start-node-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.start-node-label-editable {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+
+.start-node-label-editable:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.start-node-label-input {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  padding: 2px 6px;
+  outline: none;
+  text-align: center;
+}
+
+.start-node-label-input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.node-id-badge {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-weight: 500;
+  user-select: none;
+}
+
+.node-id-badge:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.node-id-badge.copied {
+  background: rgba(76, 175, 80, 0.9);
+  color: #fff;
+  transform: scale(1.08);
+  animation: badge-copied 0.2s ease;
+}
+
+.node-id-badge.copy-error {
+  background: rgba(244, 67, 54, 0.9);
+  color: #fff;
+}
+
+@keyframes badge-copied {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}

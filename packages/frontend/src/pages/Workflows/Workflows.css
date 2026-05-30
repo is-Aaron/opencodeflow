@@ -1,0 +1,417 @@
+/**
+ * 工作流管理页面样式
+ *
+ * 独立于 Skills 页面的专属样式，使用 wf- 前缀（workflow）
+ */
+
+/* =============================================================================
+   页面容器
+   ============================================================================= */
+
+.wf-page {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.wf-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.wf-page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-color, #1f2937);
+  margin: 0 0 0.25rem;
+}
+
+.wf-page-subtitle {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.wf-page-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* =============================================================================
+   按钮
+   ============================================================================= */
+
+.wf-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: #fff;
+  color: var(--text-color, #374151);
+  transition: all 0.15s;
+}
+
+.wf-btn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.wf-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wf-btn--primary {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.wf-btn--primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.wf-btn--danger {
+  background: #fff;
+  border-color: #fca5a5;
+  color: #ef4444;
+}
+
+.wf-btn--danger:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+/* =============================================================================
+   卡片网格
+   ============================================================================= */
+
+.wf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  /* 避免单列时卡片被 1fr 拉满整屏，产生大块右侧留白 */
+  justify-items: start;
+}
+
+.wf-card {
+  background: #fff;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+.wf-card:hover,
+.wf-card:focus-visible {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.wf-card:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--primary-color),
+    0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+.wf-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  gap: 0.5rem;
+}
+
+.wf-card__checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.wf-card--selected {
+  border-color: var(--primary-color);
+  background: #f8faff;
+}
+
+.wf-card__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color, #1f2937);
+  margin: 0;
+  line-height: 1.4;
+  flex: 1;
+  word-break: break-word;
+}
+
+.wf-card__delete {
+  width: 24px;
+  height: 24px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #d1d5db;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.wf-card:hover .wf-card__delete {
+  display: flex;
+}
+
+.wf-card__delete:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.wf-card__desc {
+  font-size: 0.82rem;
+  color: #6b7280;
+  margin: 0 0 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.wf-card__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.wf-card__actions {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.wf-card__actions .wf-btn {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+}
+
+/* =============================================================================
+   多选操作栏
+   ============================================================================= */
+
+.wf-selection-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background: #f8faff;
+  border: 1px solid var(--primary-color);
+  border-radius: 10px;
+}
+
+.wf-selection-bar__count {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.wf-selection-bar__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* =============================================================================
+   空状态
+   ============================================================================= */
+
+.wf-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6b7280;
+}
+
+.wf-empty__icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.wf-empty h3 {
+  font-size: 1.2rem;
+  color: var(--text-color, #374151);
+  margin: 0 0 0.5rem;
+}
+
+.wf-empty p {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* =============================================================================
+   错误信息
+   ============================================================================= */
+
+.wf-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.wf-error button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  background: #fff;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* =============================================================================
+   加载遮罩
+   ============================================================================= */
+
+.wf-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* =============================================================================
+   详情页
+   ============================================================================= */
+
+.wf-detail {
+  padding: 0;
+}
+
+.wf-detail__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.wf-detail__back-btn {
+  padding: 0.4rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.wf-detail__back-btn:hover {
+  background: #f3f4f6;
+}
+
+.wf-detail__info {
+  margin-bottom: 2rem;
+}
+
+.wf-detail__info h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color, #1f2937);
+  margin: 0 0 0.5rem;
+}
+
+.wf-detail__desc {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.wf-detail__meta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.wf-detail__section {
+  margin-bottom: 1.5rem;
+}
+
+.wf-detail__section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color, #374151);
+  margin: 0 0 0.75rem;
+}
+
+.wf-detail__node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wf-detail__node-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 8px;
+}
+
+.wf-detail__node-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.wf-detail__node-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.wf-detail__node-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.wf-detail__node-type {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+}
+
+.wf-detail__muted {
+  color: #6b7280;
+  font-size: 0.9rem;
+}

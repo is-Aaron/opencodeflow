@@ -1,0 +1,43 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:regression": "tsx tests/regression.test.ts"
+  },
+  "dependencies": {
+    "@types/prismjs": "^1.26.6",
+    "@workspace/opencode-cli-sdk": "workspace:*",
+    "@workspace/shared": "workspace:*",
+    "@xyflow/react": "^12.10.0",
+    "prismjs": "^1.30.0",
+    "react": "^18.2.0",
+    "react-diff-viewer-continued": "^4.1.2",
+    "react-dom": "^18.2.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^6.21.1",
+    "remark-gfm": "^4.0.1",
+    "zustand": "^4.5.7"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^18.2.47",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.7.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "happy-dom": "^20.5.0",
+    "typescript": "^5.3.3",
+    "vite": "^6.4.1",
+    "vite-plugin-checker": "^0.12.0",
+    "vitest": "^4.0.18"
+  }
+}

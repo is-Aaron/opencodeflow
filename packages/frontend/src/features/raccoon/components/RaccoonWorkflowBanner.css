@@ -1,0 +1,58 @@
+.raccoon-workflow-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--card-bg, #fff);
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.raccoon-workflow-banner__text {
+  font-size: 0.9rem;
+  color: var(--text-color, #213547);
+}
+
+.raccoon-workflow-banner__link {
+  color: var(--primary-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.raccoon-workflow-banner__link:hover {
+  text-decoration: none;
+}
+
+.raccoon-workflow-banner__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.raccoon-workflow-banner__btn {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  background: transparent;
+  color: var(--text-color, #213547);
+  cursor: pointer;
+}
+
+.raccoon-workflow-banner__btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.raccoon-workflow-banner__btn--primary {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.raccoon-workflow-banner__btn--primary:hover {
+  filter: brightness(1.1);
+}
+
+.raccoon-workflow-banner__btn--ghost {
+  border-color: transparent;
+}

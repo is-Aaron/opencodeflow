@@ -1,0 +1,735 @@
+/**
+ * 执行历史弹窗样式（Execution History 页、详情弹窗与编辑器 Execution history 共用）
+ * 从 WorkflowEditor.css 抽取，保证非编辑器路由也能渲染详情弹窗
+ */
+
+@keyframes exec-history-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes exec-history-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.exec-history-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 高于 RobotChat/Toast/工具栏；与 Portal→body 配合，避免被 #root 内同层浮层盖住 */
+  z-index: 100000;
+  padding: 28px;
+  animation: exec-history-overlay-in 0.2s ease-out;
+}
+
+@media (min-width: 900px) {
+  .exec-history-overlay:not(.exec-history-overlay--fullscreen) {
+    padding: 40px 48px;
+  }
+}
+
+/** 含 workflow 画布详情：遮罩无内边距，面板铺满视口（点遮罩关闭仅在非全屏；全屏请用 × / Esc） */
+.exec-history-overlay--fullscreen {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.exec-history-panel {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.12),
+    0 8px 16px rgba(0, 0, 0, 0.08);
+  animation: exec-history-panel-in 0.25s ease-out;
+}
+
+/** 含只读画布：默认大弹窗；配合 --fullscreen 时铺满窗口 */
+.exec-history-panel--wide {
+  max-width: min(1320px, 96vw);
+  max-height: min(92vh, 900px);
+}
+
+.exec-history-overlay--fullscreen .exec-history-panel--wide {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  flex: 1;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  /* 避免全屏时仍做 scale/位移，观感更稳 */
+  animation: exec-history-overlay-in 0.2s ease-out;
+}
+
+/** 全屏时详情区占满面板剩余高度，画布区域可伸展；整体可滚动以露出底部 Raw node list */
+.exec-history-overlay--fullscreen .exec-history-detail--with-canvas {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 16px;
+}
+
+.exec-history-overlay--fullscreen .exec-history-detail__canvas {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.exec-history-overlay--fullscreen .exec-snapshot-canvas-layout {
+  flex: 1;
+  min-height: 0;
+}
+
+/**
+ * 全屏 + 桌面：右侧详情列加宽（对齐编辑器侧栏约 520px），并与左侧画布同高；
+ * 覆盖嵌入 NodeResultPanel 的 max-height，避免列内大块留白。
+ */
+@media (min-width: 900px) {
+  .exec-history-overlay--fullscreen .exec-snapshot-canvas-layout {
+    min-height: 0;
+  }
+
+  .exec-history-overlay--fullscreen .exec-snapshot-canvas-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .exec-history-overlay--fullscreen .exec-snapshot-canvas-detail {
+    width: min(560px, 44vw);
+    flex: 0 0 min(560px, 44vw);
+    max-height: none;
+    min-height: 0;
+    align-self: stretch;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.exec-history-overlay--fullscreen .exec-snapshot-canvas-detail .node-result-panel--embedded {
+  max-height: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.exec-history-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(to bottom, #fafafa, #fff);
+}
+
+.exec-history-panel__header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.exec-history-panel__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+  color: #6b7280;
+  line-height: 1;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.exec-history-panel__close:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.exec-history-panel__error {
+  padding: 14px 24px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  border-bottom: 1px solid #fee2e2;
+}
+
+.exec-history-panel__loading,
+.exec-history-panel__empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.exec-history-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 16px 24px 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exec-history-panel__list-row {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exec-history-panel__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.exec-history-panel__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+button.exec-history-panel__item {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.exec-history-panel__item:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  background: #fafafa;
+}
+
+.exec-history-panel__item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.exec-history-panel__item-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exec-history-panel__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.exec-history-panel__badge--success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.exec-history-panel__badge--fail {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.exec-history-panel__name {
+  font-weight: 600;
+  color: #111827;
+}
+
+.exec-history-panel__source {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.exec-history-panel__item-meta {
+  font-size: 13px;
+  color: #6b7280;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.exec-history-panel__date {
+  margin-left: auto;
+  font-size: 12px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.exec-history-panel__item-arrow {
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+.exec-history-panel__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.exec-history-panel__page-info {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.exec-history-panel .btn-sm {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+
+.exec-history-panel .btn-sm:not(.btn-primary) {
+  background: #f9fafb;
+  border: 1px solid var(--border-color);
+  color: #374151;
+  cursor: pointer;
+}
+
+.exec-history-panel .btn-sm:not(.btn-primary):hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+.exec-history-panel .btn-sm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.exec-history-panel .btn-sm:focus-visible,
+.exec-history-panel__close:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.exec-history-detail {
+  overflow-y: auto;
+  flex: 1;
+  padding: 20px 24px;
+}
+
+.exec-history-detail--with-canvas {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 20px 20px;
+}
+
+.exec-history-detail__canvas {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  background: #f8fafc;
+  min-height: 360px;
+}
+
+/* —— 快照只读画布（ExecutionSnapshotCanvasView）：与编辑器一致，宽屏左画布右详情 —— */
+.exec-snapshot-canvas-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 360px;
+}
+
+@media (min-width: 900px) {
+  .exec-snapshot-canvas-layout {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 400px;
+    gap: 20px;
+  }
+
+  .exec-snapshot-canvas-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exec-snapshot-canvas-detail {
+    width: min(460px, 40vw);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: min(560px, 72vh);
+    overflow-y: auto;
+    padding: 4px 4px 4px 20px;
+    border-left: 1px solid var(--border-color);
+  }
+}
+
+.exec-snapshot-canvas-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.exec-snapshot-canvas-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exec-snapshot-canvas-wrap {
+  flex: 1;
+  min-height: 280px;
+  position: relative;
+}
+
+.exec-snapshot-canvas-wrap .react-flow {
+  min-height: 280px;
+}
+
+@media (max-width: 899px) {
+  .exec-snapshot-canvas-detail {
+    max-height: none;
+    padding-left: 0;
+    border-left: none;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+}
+
+.exec-snapshot-canvas-hint {
+  margin: 8px 12px 12px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.exec-snapshot-canvas__loading,
+.exec-snapshot-canvas__error,
+.exec-snapshot-canvas__empty {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.exec-snapshot-canvas__error {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+.exec-snapshot-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 4px 8px 0;
+}
+
+.exec-snapshot-extra__heading {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.exec-snapshot-extra__section {
+  margin-top: 4px;
+}
+
+.exec-snapshot-extra__iterations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exec-snapshot-extra__iter-block {
+  padding: 10px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.exec-snapshot-extra__iter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+
+.exec-history-detail__summary {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+/**
+ * 有画布时单行摘要，避免与节点卡片、右侧 NodeResultPanel 标题重复堆叠
+ */
+.exec-history-detail__summary--compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.35;
+  background: #f3f4f6;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.exec-history-detail__summary-compact-name {
+  font-weight: 600;
+  color: #111827;
+  min-width: 0;
+}
+
+.exec-history-detail__summary-compact-dur {
+  color: #4b5563;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-history-detail__summary-compact-times {
+  font-size: 12px;
+  color: #6b7280;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.exec-history-detail__summary-compact-sep {
+  color: #d1d5db;
+  user-select: none;
+}
+
+.exec-history-detail__summary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exec-history-detail__summary-meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.exec-history-detail__nodes-summary {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.exec-history-detail__nodes h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.exec-history-detail__nodes--raw {
+  padding-top: 0;
+}
+
+/* 画布已成功时：原始列表收起到 details，省纵向空间 */
+.exec-history-detail__raw-details {
+  margin-top: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+.exec-history-detail__raw-summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  list-style: none;
+  user-select: none;
+}
+
+.exec-history-detail__raw-summary::-webkit-details-marker {
+  display: none;
+}
+
+.exec-history-detail__raw-hint {
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.exec-history-detail__raw-details[open] .exec-history-detail__raw-summary {
+  border-bottom: 1px solid var(--border-color);
+  background: #f3f4f6;
+}
+
+.exec-history-detail__raw-details .exec-history-detail__nodes {
+  margin: 0;
+  padding: 12px 16px 16px;
+  border: none;
+}
+
+.exec-history-detail__no-nodes {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.exec-history-node {
+  margin-bottom: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.exec-history-node--fail {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.exec-history-node__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: default;
+  transition: background 0.15s;
+}
+
+.exec-history-node__header--expandable {
+  cursor: pointer;
+}
+
+.exec-history-node__header--expandable:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.exec-history-node__status {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.exec-history-node--fail .exec-history-node__status {
+  color: #b91c1c;
+}
+
+.exec-history-node__id {
+  font-weight: 500;
+  color: #374151;
+  flex: 1;
+}
+
+.exec-history-node__duration {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.exec-history-node__expand {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.exec-history-node__output {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  background: #fff;
+}
+
+.exec-history-node__stdout,
+.exec-history-node__stderr {
+  margin-bottom: 12px;
+}
+
+.exec-history-node__stdout:last-child,
+.exec-history-node__stderr:last-child {
+  margin-bottom: 0;
+}
+
+.exec-history-node__stdout strong,
+.exec-history-node__stderr strong {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.exec-history-node__stdout pre,
+.exec-history-node__stderr pre {
+  margin: 0;
+  padding: 12px;
+  font-size: 12px;
+  font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+  background: #f9fafb;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border-color);
+}
+
+.exec-history-node__stderr pre {
+  background: #fef2f2;
+  border-color: #fecaca;
+}

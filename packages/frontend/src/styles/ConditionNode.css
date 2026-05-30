@@ -1,0 +1,242 @@
+/**
+ * 条件节点样式
+ */
+
+.condition-node {
+  min-width: 200px;
+  background: #fff;
+  border: 2px solid #9c27b0;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.condition-node.selected {
+  border-color: #6a1b9a;
+  box-shadow: 0 4px 16px rgba(156, 39, 176, 0.3);
+}
+
+.condition-node:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 节点头部 */
+.condition-node-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+.condition-node-icon {
+  font-size: 20px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.condition-node-title {
+  flex: 1;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.condition-node-title-editable {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+
+.condition-node-title-editable:hover {
+  background: rgba(255, 152, 0, 0.12);
+}
+
+.condition-node-title-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  border-radius: 4px;
+  padding: 2px 6px;
+  outline: none;
+  color: #333;
+}
+
+.condition-node-title-input:focus {
+  border-color: #ff9800;
+  box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.2);
+}
+
+.node-id-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-weight: 500;
+  user-select: none;
+  color: #666;
+}
+
+.node-id-badge:hover {
+  background: rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.node-id-badge.copied {
+  background: #4caf50;
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.node-id-badge.copy-error {
+  background: #f44336;
+  color: #fff;
+}
+
+/* 节点内容 */
+.condition-node-content {
+  font-size: 12px;
+  color: #666;
+}
+
+.condition-node-info .info-item {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.condition-node-info .info-label {
+  font-weight: 500;
+  color: #999;
+  min-width: 40px;
+}
+
+.condition-node-info .info-value {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #333;
+}
+
+/* 评估结果 */
+.condition-node-result {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.condition-node-result .result-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.condition-node-result .result-badge.result-true {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.condition-node-result .result-badge.result-false {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* 状态样式 */
+.condition-node-idle {
+  border-color: #9c27b0;
+  background: #fff;
+}
+
+.condition-node-running {
+  border-color: #ff9800;
+  background: #fff3e0;
+  animation: pulse-condition 1.5s ease-in-out infinite;
+}
+
+.condition-node-true {
+  border-color: #4caf50;
+  background: #e8f5e9;
+}
+
+.condition-node-false {
+  border-color: #f44336;
+  background: #ffebee;
+}
+
+.condition-node-error {
+  border-color: #f44336;
+  background: #ffebee;
+}
+
+/* 分支标签 */
+.branch-label {
+  position: absolute;
+  bottom: -18px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.branch-label-true {
+  left: 25%;
+  transform: translateX(-50%);
+  background: #4caf50;
+  color: white;
+}
+
+.branch-label-false {
+  left: 75%;
+  transform: translateX(-50%);
+  background: #f44336;
+  color: white;
+}
+
+/* 连接点样式 */
+.handle-true {
+  background: #4caf50 !important;
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid #fff !important;
+}
+
+.handle-false {
+  background: #f44336 !important;
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid #fff !important;
+}
+
+/* 动画 */
+@keyframes pulse-condition {
+  0%,
+  100% {
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(255, 152, 0, 0.6);
+  }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .condition-node {
+    min-width: 160px;
+  }
+}

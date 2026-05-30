@@ -1,0 +1,104 @@
+/**
+ * 执行历史独立页样式（本文件仅布局与字号）
+ */
+
+.exec-history-page {
+  /* 底部为 Raccoon 悬浮球留出空间（约 52px + 24px offset），避免分页与 Next 被挡 */
+  padding: 2rem 2rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+@media (min-width: 900px) {
+  .exec-history-page {
+    padding: 2.5rem 2.5rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.exec-history-page__header {
+  margin-bottom: 1.75rem;
+}
+
+.exec-history-page__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-color, #1f2937);
+  margin: 0 0 0.35rem;
+}
+
+.exec-history-page__lead {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+  max-width: 52rem;
+}
+
+/* Tab：History（默认）| Running */
+.exec-history-page__tablist {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.exec-history-page__tab {
+  position: relative;
+  padding: 0.65rem 1rem 0.75rem;
+  margin-bottom: -1px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.exec-history-page__tab:hover {
+  color: #374151;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.exec-history-page__tab[aria-selected='true'] {
+  color: var(--primary-color, #1890ff);
+  border-bottom-color: var(--primary-color, #1890ff);
+  background: transparent;
+}
+
+.exec-history-page__tab:focus-visible {
+  outline: 2px solid var(--primary-color, #1890ff);
+  outline-offset: 2px;
+}
+
+.exec-history-page__tabpanel:not([hidden]) {
+  min-height: 12rem;
+}
+
+/* 独立页内容区字号 */
+.exec-running.exec-page.exec-activity {
+  font-size: 0.9rem;
+}
+
+.exec-running.exec-page .exec-activity__hint,
+.exec-running.exec-page .exec-activity__empty {
+  font-size: 0.875rem;
+}
+
+.exec-running.exec-page .exec-activity__pager-info,
+.exec-running.exec-page .exec-activity__history-date {
+  font-size: 0.75rem;
+}
+
+/* 分页行右侧避开右下角固定 Raccoon（与 FAB 宽度 + 边距对齐） */
+.exec-history-page .exec-activity__pager {
+  padding-right: 4.75rem;
+  box-sizing: border-box;
+}

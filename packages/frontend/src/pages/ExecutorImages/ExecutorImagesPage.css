@@ -1,0 +1,48 @@
+/**
+ * 执行器镜像管理页面样式
+ */
+
+.ei-page {
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.ei-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.ei-page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-color, #1f2937);
+  margin: 0 0 0.25rem;
+}
+
+.ei-page-subtitle {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.ei-page-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ei-section {
+  margin-bottom: 2rem;
+}
+
+.ei-section__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color, #374151);
+  margin: 0 0 1rem;
+}

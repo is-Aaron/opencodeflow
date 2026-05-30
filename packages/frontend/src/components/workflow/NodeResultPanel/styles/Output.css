@@ -1,0 +1,147 @@
+/* 输出样式 */
+.code-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.btn-show-all {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-show-all:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-show-all:active {
+  transform: translateY(0);
+}
+
+.content-output,
+.content-error {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  max-height: 500px;
+  overflow-y: auto;
+  border: none;
+  /* 平滑滚动 */
+  scroll-behavior: smooth;
+}
+
+.content-output {
+  background: linear-gradient(to bottom, #1e293b 0%, #0f172a 100%);
+  color: #cbd5e1;
+}
+
+.content-error {
+  background: linear-gradient(to bottom, #7f1d1d 0%, #450a0a 100%);
+  color: #fca5a5;
+  border: 1px solid #991b1b;
+}
+
+.content-output::-webkit-scrollbar,
+.content-error::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.content-output::-webkit-scrollbar-track,
+.content-error::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content-output::-webkit-scrollbar-thumb,
+.content-error::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.content-output::-webkit-scrollbar-thumb:hover,
+.content-error::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== 流式指示器 ===== */
+.streaming-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  background: #ecfdf5;
+  color: #059669;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.streaming-dot {
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: streamPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes streamPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+/* ===== 回到底部按钮 ===== */
+.btn-scroll-bottom {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(59, 130, 246, 0.9);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: all 0.15s;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.btn-scroll-bottom:hover {
+  background: rgba(37, 99, 235, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.btn-scroll-bottom:active {
+  transform: translateX(-50%) translateY(0);
+}

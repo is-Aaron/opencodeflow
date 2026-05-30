@@ -1,0 +1,748 @@
+/**
+ * 节点配置面板样式 - 右侧侧边栏（与画布共存）
+ *
+ * 设计参考：
+ * - Material Design 3 Side Sheets: 辅助内容表面、边缘锚定
+ * - UX Planet 侧边栏最佳实践: 清晰层次、可调宽度、无障碍
+ * - Figma 视觉层次: 卡片分组、对比度、间距
+ * - WCAG 2.2: 4.5:1 正文对比、3:1 大文字
+ */
+
+/* ===== CSS 变量（便于主题扩展） ===== */
+.node-config-panel {
+  /* 表面与背景 */
+  --ncp-surface: #ffffff;
+  --ncp-surface-elevated: #fafbfc;
+  --ncp-background: #f1f5f9;
+  --ncp-border: #e2e8f0;
+
+  /* 文字（满足 WCAG 4.5:1） */
+  --ncp-text-primary: #1e293b;
+  --ncp-text-secondary: #475569;
+  --ncp-text-tertiary: #64748b;
+  --ncp-text-muted: #94a3b8;
+
+  /* 品牌与强调 */
+  --ncp-accent: #2563eb;
+  --ncp-accent-hover: #1d4ed8;
+  --ncp-accent-soft: rgba(37, 99, 235, 0.08);
+  --ncp-accent-focus: rgba(37, 99, 235, 0.2);
+
+  /* 语义色 */
+  --ncp-required: #dc2626;
+  --ncp-danger-soft: #fef2f2;
+
+  /* 间距与圆角 */
+  --ncp-radius-sm: 6px;
+  --ncp-radius-md: 8px;
+  --ncp-radius-lg: 12px;
+  --ncp-spacing-xs: 4px;
+  --ncp-spacing-sm: 8px;
+  --ncp-spacing-md: 16px;
+  --ncp-spacing-lg: 20px;
+  --ncp-spacing-xl: 24px;
+
+  /* 阴影 */
+  --ncp-shadow-panel: -8px 0 32px rgba(15, 23, 42, 0.12);
+  --ncp-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --ncp-shadow-focus: 0 0 0 3px var(--ncp-accent-focus);
+}
+
+.node-config-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 600px;
+  min-width: 440px;
+  max-width: 65vw;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--ncp-surface);
+  box-shadow: var(--ncp-shadow-panel);
+  border-left: 1px solid var(--ncp-border);
+  animation: configSlideInRight 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.panel-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+@keyframes configSlideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===== 头部：Material Design 表面分离 ===== */
+.node-config-panel .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ncp-spacing-lg) var(--ncp-spacing-md);
+  border-bottom: 1px solid var(--ncp-border);
+  background: var(--ncp-surface);
+  flex-shrink: 0;
+}
+
+.node-config-panel .panel-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ncp-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.node-config-panel .btn-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  border-radius: var(--ncp-radius-md);
+  color: var(--ncp-text-tertiary);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.node-config-panel .btn-close:hover {
+  color: var(--ncp-text-primary);
+  background: var(--ncp-background);
+}
+
+.node-config-panel .btn-close:focus-visible {
+  outline: none;
+  box-shadow: var(--ncp-shadow-focus);
+}
+
+/* ===== 主体：卡片式分组（Figma 视觉层次） ===== */
+.node-config-panel .panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--ncp-spacing-md) var(--ncp-spacing-sm);
+  background: var(--ncp-background);
+  /* 改善长表单滚动体验 */
+  scroll-behavior: smooth;
+}
+
+.node-config-panel .panel-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.node-config-panel .panel-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.node-config-panel .panel-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.node-config-panel .panel-body::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ===== 配置区块：卡片容器（Proximity/Grouping） ===== */
+.config-section {
+  margin-bottom: var(--ncp-spacing-md);
+  padding: var(--ncp-spacing-lg) var(--ncp-spacing-md);
+  background: var(--ncp-surface);
+  border-radius: var(--ncp-radius-lg);
+  box-shadow: var(--ncp-shadow-card);
+  border: 1px solid var(--ncp-border);
+}
+
+.config-section:last-child {
+  margin-bottom: 0;
+}
+
+/* 紧凑区块：基础信息等字段较少的卡片 */
+.config-section--compact {
+  padding: var(--ncp-spacing-md) var(--ncp-spacing-md);
+}
+
+.config-section h3 {
+  margin: 0 0 var(--ncp-spacing-md) 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ncp-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+/* 需置于 .config-section h3 之后，才能正确覆盖紧凑区块的标题下边距 */
+.config-section.config-section--compact h3 {
+  margin-bottom: var(--ncp-spacing-sm);
+}
+
+/* ===== 表单控件 ===== */
+.form-group {
+  margin-bottom: var(--ncp-spacing-lg);
+}
+
+/* 紧凑区块内表单组：减小纵向间距 */
+.config-section--compact .form-group {
+  margin-bottom: var(--ncp-spacing-md);
+}
+
+.config-section--compact .form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* 紧凑区块内：label 与输入控件间距 */
+.config-section--compact .form-group label:not(.checkbox-label):not(.radio-label) {
+  margin-bottom: var(--ncp-spacing-xs);
+}
+
+/* 两列布局：执行容器 + 执行空间并排，节省纵向空间 */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ncp-spacing-sm);
+  margin-bottom: var(--ncp-spacing-md);
+}
+
+.form-row-2 .form-group {
+  margin-bottom: 0;
+}
+
+/* 紧凑区块内帮助文字：稍小字号、更紧行距 */
+.config-section--compact .help-text {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* 排除 checkbox-label / radio-label，避免覆盖其 flex 布局导致勾选框/单选与文字错位 */
+.form-group label:not(.checkbox-label):not(.radio-label) {
+  display: block;
+  margin-bottom: var(--ncp-spacing-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ncp-text-primary);
+  line-height: 1.4;
+}
+
+.required {
+  color: var(--ncp-required);
+  margin-left: 2px;
+}
+
+.optional {
+  color: var(--ncp-text-muted);
+  font-weight: 400;
+  margin-left: 4px;
+  font-size: 12px;
+}
+
+.input-field,
+.select-field,
+.textarea-field {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--ncp-border);
+  border-radius: var(--ncp-radius-md);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ncp-text-primary);
+  background: var(--ncp-surface);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.input-field::placeholder,
+.textarea-field::placeholder {
+  color: var(--ncp-text-muted);
+}
+
+.input-field:hover,
+.select-field:hover,
+.textarea-field:hover {
+  border-color: #94a3b8;
+}
+
+.input-field:focus,
+.select-field:focus,
+.textarea-field:focus {
+  outline: none;
+  border-color: var(--ncp-accent);
+  box-shadow: var(--ncp-shadow-focus);
+}
+
+.textarea-field {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.help-text {
+  display: block;
+  margin-top: var(--ncp-spacing-xs);
+  font-size: 12px;
+  color: var(--ncp-text-tertiary);
+  line-height: 1.4;
+}
+
+/* =============================================
+   自定义字段（卡片内列表）
+   ============================================= */
+
+.custom-fields-list {
+  margin-bottom: var(--ncp-spacing-md);
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid var(--ncp-border);
+  border-radius: var(--ncp-radius-md);
+  padding: var(--ncp-spacing-sm);
+  background: var(--ncp-surface-elevated);
+}
+
+.custom-field-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--ncp-accent-soft);
+  border-radius: var(--ncp-radius-sm);
+  margin-bottom: var(--ncp-spacing-sm);
+  border-left: 3px solid var(--ncp-accent);
+}
+
+.custom-field-item:last-child {
+  margin-bottom: 0;
+}
+
+.custom-field-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.custom-field-key {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ncp-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.custom-field-separator {
+  font-size: 13px;
+  color: var(--ncp-text-muted);
+  flex-shrink: 0;
+}
+
+.custom-field-value {
+  font-size: 13px;
+  color: var(--ncp-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Consolas', monospace;
+}
+
+.add-custom-field-form {
+  display: flex;
+  gap: var(--ncp-spacing-sm);
+  align-items: stretch;
+}
+
+.custom-field-key-input {
+  flex: 0 0 30%;
+  min-width: 0;
+}
+
+.custom-field-value-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 文件/技能引用列表 */
+.file-references-list {
+  margin-bottom: var(--ncp-spacing-md);
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid var(--ncp-border);
+  border-radius: var(--ncp-radius-md);
+  padding: var(--ncp-spacing-sm);
+  background: var(--ncp-surface-elevated);
+}
+
+.node-config-panel .empty-state {
+  text-align: center;
+  padding: var(--ncp-spacing-xl);
+  color: var(--ncp-text-muted);
+}
+
+.node-config-panel .empty-state p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.file-reference-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--ncp-surface);
+  border: 1px solid var(--ncp-border);
+  border-radius: var(--ncp-radius-md);
+  margin-bottom: var(--ncp-spacing-sm);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.file-reference-item:hover {
+  background: var(--ncp-surface-elevated);
+}
+
+.file-reference-item:last-child {
+  margin-bottom: 0;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-path {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ncp-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-description {
+  font-size: 12px;
+  color: var(--ncp-text-tertiary);
+}
+
+.btn-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  border-radius: var(--ncp-radius-sm);
+  color: var(--ncp-text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-remove:hover {
+  color: var(--ncp-required);
+  background: var(--ncp-danger-soft);
+}
+
+.btn-remove:focus-visible {
+  outline: none;
+  box-shadow: var(--ncp-shadow-focus);
+}
+
+/* 添加文件表单 */
+.add-file-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-file-form__row {
+  display: flex;
+  gap: var(--ncp-spacing-sm);
+  align-items: center;
+}
+
+.add-file-form__row--path .add-file-form__path-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-file-form__row--actions {
+  flex-wrap: wrap;
+}
+
+.add-file-form__desc {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px 14px;
+  font-size: 13px;
+  border: 1px solid var(--ncp-border);
+  border-radius: var(--ncp-radius-md);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.add-file-form__desc:focus {
+  outline: none;
+  border-color: var(--ncp-accent);
+  box-shadow: var(--ncp-shadow-focus);
+}
+
+.add-file-form__desc::placeholder {
+  color: var(--ncp-text-muted);
+}
+
+.add-file-form__btn {
+  flex-shrink: 0;
+}
+
+/* 选项网格（复选框卡片组） */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--ncp-spacing-sm);
+  margin-bottom: var(--ncp-spacing-lg);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--ncp-surface-elevated);
+  border: 1px solid var(--ncp-border);
+  border-radius: var(--ncp-radius-md);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.checkbox-label:hover {
+  background: var(--ncp-background);
+  border-color: var(--ncp-border);
+}
+
+.checkbox-label:has(input:checked) {
+  background: var(--ncp-accent-soft);
+  border-color: var(--ncp-accent);
+}
+
+.checkbox-label input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--ncp-accent);
+}
+
+.checkbox-label span {
+  font-size: 13px;
+  color: var(--ncp-text-primary);
+  line-height: 1.3;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ncp-spacing-sm);
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: var(--ncp-spacing-sm);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ncp-text-primary);
+}
+
+.radio-label input[type='radio'] {
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--ncp-accent);
+}
+
+/* 面板底部（固定操作区） */
+.node-config-panel .panel-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ncp-spacing-sm);
+  padding: var(--ncp-spacing-md);
+  border-top: 1px solid var(--ncp-border);
+  background: var(--ncp-surface);
+  flex-shrink: 0;
+}
+
+/* 响应式：UX Planet 建议移动端全屏 */
+@media (max-width: 768px) {
+  .node-config-panel {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100vw;
+  }
+}
+
+/* ===== 按钮（语义化、可访问，限定在配置面板内避免污染其他页面） ===== */
+.node-config-panel .btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--ncp-radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+.node-config-panel .btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ncp-shadow-focus);
+}
+
+.node-config-panel .btn-primary {
+  background: var(--ncp-accent);
+  color: white;
+}
+
+.node-config-panel .btn-primary:hover {
+  background: var(--ncp-accent-hover);
+}
+
+.node-config-panel .btn-secondary {
+  background: var(--ncp-background);
+  color: var(--ncp-text-primary);
+  border: 1px solid var(--ncp-border);
+}
+
+.node-config-panel .btn-secondary:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+/* =============================================
+   Skill Combobox（搜索选择器）
+   ============================================= */
+
+.mcp-plugins-trigger {
+  width: 100%;
+  margin-bottom: var(--ncp-spacing-sm);
+}
+
+.mcp-plugins-selected {
+  font-size: 12px;
+  color: var(--ncp-text-secondary);
+  margin-top: var(--ncp-spacing-xs);
+}
+
+.skill-combobox {
+  position: relative;
+  margin-top: var(--ncp-spacing-sm);
+}
+
+.skill-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--ncp-surface);
+  border: 1px solid var(--ncp-border);
+  border-radius: var(--ncp-radius-md);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: 4px;
+}
+
+.skill-dropdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.skill-dropdown-item:not(:last-child) {
+  border-bottom: 1px solid var(--ncp-border);
+}
+
+.skill-dropdown-item:hover {
+  background: var(--ncp-accent-soft);
+}
+
+.skill-dropdown-item:focus-visible {
+  outline: none;
+  background: var(--ncp-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--ncp-accent);
+}
+
+.skill-dropdown-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ncp-text-primary);
+}
+
+.skill-dropdown-desc {
+  font-size: 12px;
+  color: var(--ncp-text-tertiary);
+  line-height: 1.4;
+}
+
+.skill-dropdown-empty {
+  padding: 16px 14px;
+  font-size: 13px;
+  color: var(--ncp-text-muted);
+  text-align: center;
+}

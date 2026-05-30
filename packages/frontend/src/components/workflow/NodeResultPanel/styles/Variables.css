@@ -1,0 +1,89 @@
+/* 变量列表样式 */
+.variables-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.variable-item {
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  font-size: 13px;
+  transition: border-color 0.15s;
+}
+
+.variable-item:hover {
+  border-color: #cbd5e1;
+}
+
+.variable-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  min-height: 20px;
+}
+
+.variable-header.expandable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.variable-header.expandable:hover {
+  background: #f1f5f9;
+}
+
+.variable-expand-icon {
+  font-size: 10px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+
+.variable-key {
+  font-weight: 700;
+  color: #7c3aed;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.variable-type {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 500;
+  background: #e2e8f0;
+  padding: 1px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.variable-value-inline {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  color: #1e293b;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variable-value-block {
+  margin: 0;
+  padding: 12px;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-top: 1px solid #334155;
+}

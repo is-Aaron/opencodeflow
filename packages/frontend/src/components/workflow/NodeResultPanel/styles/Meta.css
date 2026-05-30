@@ -1,0 +1,102 @@
+/* 元信息样式 - 紧凑单行布局 */
+.node-result-panel-meta {
+  padding: 8px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+/* 单行紧凑布局：Status | Exit code | Duration | Session ID */
+.meta-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+}
+
+.meta-item-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-icon-compact {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+
+/* Status 图标随状态变色 */
+.meta-item-compact:has(.meta-value-compact.status-success) .meta-icon-compact {
+  background: rgba(16, 185, 129, 0.2);
+}
+.meta-item-compact:has(.meta-value-compact.status-error) .meta-icon-compact {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.meta-label-compact {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.meta-value-compact {
+  font-size: 13px;
+  color: #1e293b;
+  font-weight: 600;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+}
+
+.meta-value-compact.session-id {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.meta-sep {
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+  background: #cbd5e1;
+  flex-shrink: 0;
+}
+
+/* 执行状态样式 */
+.meta-value-compact.status-success {
+  color: #10b981;
+}
+
+.meta-value-compact.status-error {
+  color: #ef4444;
+}
+
+.meta-value-compact.status-running {
+  color: #3b82f6;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.meta-value-compact.status-idle {
+  color: #64748b;
+}
+
+.meta-value-compact.status-skipped {
+  color: #f59e0b;
+}
+
+.meta-value-compact.status-unknown {
+  color: #94a3b8;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
