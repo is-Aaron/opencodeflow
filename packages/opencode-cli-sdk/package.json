@@ -1,0 +1,33 @@
+{
+  "name": "@workspace/opencode-cli-sdk",
+  "version": "2.0.0",
+  "description": "TypeScript SDK for OpenCode CLI with comprehensive support for prompts, file references, and automation",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "test": "tsx tests/regression.test.ts",
+    "test:regression": "tsx tests/regression.test.ts",
+    "pretest": "pnpm run build"
+  },
+  "keywords": [
+    "opencode",
+    "cli",
+    "sdk",
+    "typescript",
+    "automation",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@workspace/shared": "workspace:*"
+  }
+}
