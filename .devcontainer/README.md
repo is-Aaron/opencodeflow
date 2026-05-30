@@ -47,29 +47,11 @@ Dev Container 是 VS Code 的一个功能，它允许你在 Docker 容器中开�
 
 #### VS Code 扩展
 
-- **TypeScript/JavaScript**:
-  - ESLint
-  - Prettier
-  - Error Lens
-
-- **React 开发**:
-  - ES7+ React/Redux/React-Native snippets
-  - Auto Rename Tag
-  - Tailwind CSS IntelliSense
-
-- **Git 工具**:
-  - GitLens
-  - Git Graph
-
-- **代码质量**:
-  - Code Spell Checker
-  - TODO Highlight
-
-- **实用工具**:
-  - Path Intellisense
-  - npm Intellisense
-  - Import Cost
-  - REST Client
+- **TypeScript/JavaScript**: ESLint, Prettier, Error Lens
+- **React 开发**: ES7+ React/Redux/React-Native snippets, Auto Rename Tag, Tailwind CSS IntelliSense
+- **Git 工具**: GitLens, Git Graph
+- **代码质量**: Code Spell Checker, TODO Highlight
+- **实用工具**: Path Intellisense, npm Intellisense, Import Cost, REST Client
 
 ### 端口转发
 

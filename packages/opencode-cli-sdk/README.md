@@ -2,8 +2,7 @@
 
 一个功能完整的 TypeScript SDK，用于封装 OpenCode CLI，提供类型安全的 API 调用、提示词构建、文件引用和各种高级操作。
 
-> ⚠️ **重要提示**:
->
+> **重要提示**:
 > - 使用前请确保已安装 OpenCode CLI（`curl -fsSL https://opencode.ai/install | bash`）
 > - 支持两种认证方式：已登录账号（`opencode auth login`）或提供 API Key（OpenCodeflow 使用 `MINIMAX_API_KEY`）
 > - 详见 [认证指南](./AUTHENTICATION.md)
@@ -108,8 +107,8 @@ const batchResults = await sdk.ops.batchProcess(
   ['src/file1.ts', 'src/file2.ts', 'src/file3.ts'],
   '为此文件添加完整的 JSDoc 注释',
   {
-    concurrency: 2, // 并发处理 2 个文件
-    delayBetweenTasks: 1000, // 任务间延迟 1 秒
+    concurrency: 2,
+    delayBetweenTasks: 1000,
     force: true,
     onProgress: (completed, total, current) => {
       console.log(`进度: ${completed}/${total} - ${current.file}`);
@@ -198,29 +197,27 @@ const sandboxResult = await sdk.executeStream('运行危险操作', () => {}, {
 
 ## 快速参考
 
-典型端到端示例见上文 [快速开始](#快速开始) 与下文 [使用示例](#使用示例)；环境变量说明见下文 [环境变量](#环境变量)。
-
 ### 主要方法
 
-| 方法              | 说明                              |
-| ----------------- | --------------------------------- |
-| `executeStream()` | 流式执行                          |
+| 方法 | 说明 |
+|------|------|
+| `executeStream()` | 流式执行 |
 | `resumeSession()` | 恢复会话（`listSessions` 已废弃） |
 
 ### 操作方法 (`sdk.ops.*`)
 
-| 方法              | 说明     |
-| ----------------- | -------- |
-| `analyzeCode()`   | 分析代码 |
-| `reviewCode()`    | 代码审查 |
-| `refactorCode()`  | 重构代码 |
-| `addComments()`   | 添加注释 |
-| `formatCode()`    | 格式化   |
-| `fixIssues()`     | 修复问题 |
+| 方法 | 说明 |
+|------|------|
+| `analyzeCode()` | 分析代码 |
+| `reviewCode()` | 代码审查 |
+| `refactorCode()` | 重构代码 |
+| `addComments()` | 添加注释 |
+| `formatCode()` | 格式化 |
+| `fixIssues()` | 修复问题 |
 | `generateTests()` | 生成测试 |
-| `analyzeImage()`  | 图像分析 |
+| `analyzeImage()` | 图像分析 |
 | `compareImages()` | 图像比较 |
-| `batchProcess()`  | 批量处理 |
+| `batchProcess()` | 批量处理 |
 | `securityAudit()` | 安全审计 |
 
 ### 常用选项
@@ -577,23 +574,23 @@ export MINIMAX_API_KEY="your-api-key"
 
 ## 常见问题
 
-认证、多租户、登录检查、挂起与超时的一般说明见 **[认证指南](./AUTHENTICATION.md#常见问题)**。以下为执行侧补充。
-
 ### 执行与超时
 
-**Q: 命令执行超时怎么办？**  
+**Q: 命令执行超时怎么办？**
 A: 增加超时时间（默认 5 分钟），例如延长至 10 分钟：
 
 ```typescript
 await sdk.executeStream(prompt, () => {}, { timeout: 10 * 60 * 1000 });
 ```
 
+### 认证问题
+
+详细说明见 [认证指南](./AUTHENTICATION.md#常见问题)。
+
 ## 相关文档
 
-- **[认证指南](./AUTHENTICATION.md)** — 登录与 API Key、多租户
-- **[示例代码](./examples/)** — `basic-usage.ts`、`batch-processing.ts`、`image-analysis.ts` 等
-
-运行测试与用例说明见下文 [测试](#测试)。
+- [认证指南](./AUTHENTICATION.md) — 登录与 API Key、多租户
+- [示例代码](./examples/) — `basic-usage.ts`、`batch-processing.ts`、`image-analysis.ts` 等
 
 ### 示例文件一览
 

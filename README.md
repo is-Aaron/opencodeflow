@@ -1,238 +1,122 @@
 # OpenCodeflow
 
-一个使用 TypeScript 构建的全栈应用项目，采用 monorepo 架构。
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**核心功能：** OpenCode CLI SDK Web 界面 - 提供完整的图形化界面来使用 OpenCode，经 MiniMax（默认模型 `minimax/MiniMax-M2.7`，环境变量 `MINIMAX_API_KEY`）进行自定义代码操作和工作流编排。
+> 一个基于 TypeScript 的全栈应用，提供 OpenCode CLI SDK 的图形化 Web 界面，支持 AI 辅助编程和工作流编排。
 
-## 技术栈
+## ✨ 核心特性
 
-### 前端
+- 🤖 **AI 辅助编程** - 通过 MiniMax 模型（默认 `minimax/MiniMax-M2.7`）进行智能代码操作
+- 🔄 **工作流可视化** - 拖拽式设计和执行 AI 工作流
+- 🐳 **Docker 隔离执行** - CLI 节点在独立容器中运行，确保安全性
+- 📊 **会话管理** - 支持会话 ID 复用和上下文继承
+- 🔧 **SDK 可复用** - opencode-cli-sdk 可作为独立 npm 包使用
 
-- **React 18** - UI 框架
-- **Vite** - 构建工具
-- **TypeScript** - 类型安全
-- **React Router** - 路由管理
-- **ReactFlow** (@xyflow/react) - 工作流可视化编辑
-- **Fetch API** - HTTP 客户端（原生浏览器 API）
+## 🛠️ 技术栈
 
-### 后端
+| 层级 | 技术 |
+|------|------|
+| **前端** | React 18、Vite、TypeScript、React Router、ReactFlow (@xyflow/react)、Fetch API |
+| **后端** | Express、TypeScript、Node.js、tsx、opencode-cli-sdk |
+| **共享层** | shared（类型/Schema/常量/错误类） |
+| **独立包** | opencode-cli-sdk（可独立使用的 npm 包） |
+| **数据库** | MySQL（工作流持久化） |
+| **容器化** | Docker（CLI 执行环境隔离） |
 
-- **Express** - Web 框架
-- **TypeScript** - 类型安全
-- **Node.js** - 运行时环境
-- **tsx** - TypeScript 执行器（开发模式）
-- **opencode-cli-sdk** - OpenCode CLI 封装（代码重用）
-
-### 共享
-
-- **shared** - 共享类型、Schema(Zod)、常量、错误类，前后端共用
-- **opencode-cli-sdk** - OpenCode CLI TypeScript SDK（可独立使用的 npm 包）
-
-## Workspace 包管理
-
-项目采用 pnpm workspaces 管理 monorepo：
-
-```json
-{
-  "workspaces": [
-    "packages/shared",
-    "packages/opencode-cli-sdk",
-    "packages/backend",
-    "packages/frontend"
-  ]
-}
-```
-
-## 项目结构
+## 📁 项目结构
 
 ```
 opencodeflow/
 ├── packages/
-│   ├── shared/            # 共享类型、Schema、常量、错误
+│   ├── shared/                  # 共享类型、Schema、常量、错误
 │   │   └── src/
-│   │       ├── types/        # API/工作流/执行类型定义
-│   │       ├── schemas/      # Zod 校验 schema
-│   │       ├── constants/    # 错误码、配置常量
-│   │       └── index.ts      # 导出入口
-│   │
-│   ├── frontend/          # React 前端应用
-│   │   ├── src/
-│   │   │   ├── components/   # 通用组件、工作流节点
-│   │   │   ├── contexts/     # React Context（WorkflowList、Workflow、Skill）
-│   │   │   ├── pages/        # 页面
-│   │   │   │   ├── WorkflowEditor/    # 工作流编辑器
-│   │   │   │   ├── Workflows/   # 工作流列表
-│   │   │   │   └── Skills/     # Skill 管理
-│   │   │   ├── services/     # API 服务（opencode、workflow、skill、browse）
-│   │   │   ├── stores/       # Zustand 状态（workflow、ui、execution、settings）
-│   │   │   ├── workflow/     # 工作流执行器、节点 executor
-│   │   │   ├── styles/
-│   │   │   ├── utils/
-│   │   │   ├── App.tsx
-│   │   │   └── main.tsx
-│   │   ├── vite.config.ts
-│   │   └── package.json
-│   │
-│   ├── backend/           # Express 后端应用
-│   │   ├── src/
-│   │   │   ├── routes/       # opencode、workflow、skills、mcp-plugins
-│   │   │   ├── controllers/  # 控制器
-│   │   │   ├── middlewares/  # 错误处理、限流、安全
-│   │   │   ├── db/           # MySQL 连接、migrations
-│   │   │   ├── utils/
-│   │   │   └── index.ts
-│   │   ├── data/             # 会话历史等
-│   │   └── package.json
-│   │
-│   └── opencode-cli-sdk/    # OpenCode CLI SDK（独立可复用）
-│       ├── src/
-│       │   ├── cli-executor.ts   # CLI 执行器
-│       │   ├── prompt-builder.ts # 提示词构建器
-│       │   └── index.ts
-│       ├── examples/
-│       └── package.json
-│
-├── docker/                # Docker 配置（MySQL init 使用 backend migrations）
-├── docs/                  # 文档索引与专题说明（见 docs/README.md）
-├── scripts/               # 启动、验证脚本
-├── .env.example           # 环境变量示例
-├── package.json
-├── tsconfig.json
-└── README.md
+│   │       ├── types/           # API/工作流/执行类型定义
+│   │       ├── schemas/         # Zod 校验 schema
+│   │       ├── constants/       # 错误码、配置常量
+│   │       └── index.ts
+│   ├── frontend/                # React 前端应用
+│   │   └── src/
+│   │       ├── components/      # 通用组件、工作流节点
+│   │       ├── contexts/        # React Context
+│   │       ├── pages/           # 页面（WorkflowEditor、Workflows、Skills）
+│   │       ├── services/        # API 服务
+│   │       ├── stores/          # Zustand 状态管理
+│   │       └── workflow/        # 工作流执行器
+│   ├── backend/                 # Express 后端应用
+│   │   └── src/
+│   │       ├── routes/          # API 路由
+│   │       ├── controllers/     # 控制器
+│   │       ├── middlewares/     # 中间件
+│   │       ├── db/              # MySQL 连接、migrations
+│   │       └── utils/
+│   └── opencode-cli-sdk/        # OpenCode CLI SDK（独立可复用）
+├── docker/                      # Docker 配置
+├── docs/                        # 文档索引与专题说明
+├── scripts/                     # 启动、验证脚本
+└── .env.example                 # 环境变量示例
 ```
 
-## 快速开始
+## 🚀 快速开始
 
 ### 前置要求
 
-- Node.js >= 18.0.0
-- pnpm >= 8.0.0
+- **Node.js** >= 18.0.0
+- **pnpm** >= 8.0.0
+- **Docker**（可选，用于工作流执行）
 
-### 使用 Dev Container (推荐) 🐳
+### 方式一：使用 Dev Container（推荐）
 
-如果你使用 VS Code，推荐使用 Dev Container 获得一致的开发环境：
-
-1. 安装 [Docker Desktop](https://www.docker.com/products/docker-desktop)
-2. 在 VS Code 中安装 "Dev Containers" 扩展
-3. 打开项目后，点击左下角的绿色按钮，选择 "Reopen in Container"
-4. 等待容器构建完成（首次可能需要几分钟）
-5. 在容器内运行 `./scripts/start.sh` 启动项目
-
-详细说明请查看 [.devcontainer/README.md](.devcontainer/README.md)
-
-### 本地开发
-
-### 方式一：使用启动脚本 (推荐) 🚀
-
-项目提供了一个友好的启动脚本，支持交互式菜单和命令行参数。
-
-#### 快速启动（默认启动前端和后端）
+最简单的上手方式，提供一致的开发环境：
 
 ```bash
-./scripts/start.sh           # 默认启动前端和后端
+# 1. 安装 Docker Desktop
+# 2. 在 VS Code 中安装 "Dev Containers" 扩展
+# 3. 打开项目，点击左下角绿色按钮 → "Reopen in Container"
+# 4. 容器构建完成后运行
+./scripts/start.sh
 ```
 
-#### 命令行参数
+详见 [.devcontainer/README.md](.devcontainer/README.md)
+
+### 方式二：使用启动脚本
 
 ```bash
-./scripts/start.sh all        # 启动前端和后端
-./scripts/start.sh backend    # 仅启动后端
-./scripts/start.sh frontend   # 仅启动前端
-./scripts/start.sh install    # 安装依赖
-./scripts/start.sh build      # 构建项目
-./scripts/start.sh check      # 类型检查
-./scripts/start.sh menu       # 显示交互式菜单
+# 快速启动
+./scripts/start.sh              # 默认启动前端和后端
+
+# 其他命令
+./scripts/start.sh backend      # 仅启动后端
+./scripts/start.sh frontend     # 仅启动前端
+./scripts/start.sh install      # 安装依赖
+./scripts/start.sh build        # 构建项目
+./scripts/start.sh check        # 类型检查
+./scripts/start.sh menu         # 显示交互式菜单
 ```
 
-### 方式二：使用 pnpm 命令
-
-#### 安装依赖
+### 方式三：使用 pnpm 命令
 
 ```bash
+# 安装依赖
 pnpm install
+
+# 开发模式
+pnpm run dev                    # 同时启动前端和后端
+pnpm run dev:backend            # 仅启动后端 (http://localhost:8934)
+pnpm run dev:frontend           # 仅启动前端 (http://localhost:8173)
+
+# 构建与启动
+pnpm run build                  # 构建所有包
+pnpm run start:backend          # 启动生产服务器
 ```
 
-这将安装根目录和所有子包的依赖。
+## ⚙️ 配置
 
-#### 开发模式
+### 环境变量
 
-##### 同时启动前端和后端
-
-```bash
-pnpm run dev
-```
-
-##### 单独启动后端
-
-```bash
-pnpm run dev:backend
-```
-
-后端将运行在 http://localhost:8934
-
-##### 单独启动前端
-
-```bash
-pnpm run dev:frontend
-```
-
-前端将运行在 http://localhost:8173
-
-### 构建生产版本
-
-#### 构建所有包
-
-```bash
-pnpm run build
-```
-
-#### 单独构建后端
-
-```bash
-pnpm run build:backend
-```
-
-#### 单独构建前端
-
-```bash
-pnpm run build:frontend
-```
-
-### 启动生产服务器
-
-```bash
-pnpm run start:backend
-```
-
-## API 端点
-
-### 健康检查
-
-- `GET /health` - 服务器健康状态检查
-
-### 示例 API
-
-- `GET /api/example` - 获取示例数据
-- `POST /api/example` - 创建新项目
-
-### OpenCode CLI 集成
-
-- `POST /api/opencode/verify` - 验证 API Key 格式
-- `POST /api/opencode/execute` - 执行 CLI 命令（底层 OpenCode，在 executor 容器内）
-- `GET /api/opencode/usage` - 获取 API 使用统计
-- `GET /api/opencode/sessions` - 获取会话历史列表
-- `DELETE /api/opencode/sessions/:id` - 删除会话记录
-
-**注意**：执行 OpenCode 需配置 MiniMax，见 [OpenCode MiniMax 配置](./docs/opencode-minimax-config.md) 与 [SDK 认证](./packages/opencode-cli-sdk/AUTHENTICATION.md)。
-
-## 环境变量
-
-复制 `.env.example` 为 `.env` 并根据需要修改。完整变量说明见 [docs/ENV.md](./docs/ENV.md)。
-
-### 常用配置
+复制 `.env.example` 为 `.env` 并配置：
 
 ```env
-# 后端
+# 后端配置
 NODE_ENV=development
 PORT=8934
 
@@ -240,39 +124,57 @@ PORT=8934
 DB_HOST=localhost
 DB_PASSWORD=your_password
 
-# MiniMax LLM（默认模型 minimax/MiniMax-M2.7，必填，见 docs/opencode-minimax-config.md）
-# MINIMAX_API_KEY=your_minimax_api_key
+# MiniMax LLM（必填）
+MINIMAX_API_KEY=your_minimax_api_key
+
+# 前端配置 (packages/frontend/.env)
+VITE_API_BASE_URL=/api
 ```
 
-### 前端 (packages/frontend/.env)
+完整说明见 [docs/ENV.md](./docs/ENV.md)
 
-```env
-VITE_API_BASE_URL=/api    # 开发时通常用 /api（Vite 代理到后端）
-```
+### MiniMax 配置
 
-**注意**：`MINIMAX_API_KEY` 与变量说明见 [OpenCode MiniMax 配置](./docs/opencode-minimax-config.md)、[ENV.md](./docs/ENV.md) 与 [SDK 认证](./packages/opencode-cli-sdk/AUTHENTICATION.md)。
+详见 [OpenCode MiniMax 配置](./docs/opencode-minimax-config.md) 和 [SDK 认证](./packages/opencode-cli-sdk/AUTHENTICATION.md)
 
-## 代码规范
+## 📡 API 端点
 
-项目使用 ESLint 和 Prettier 进行代码规范检查和格式化。
+### OpenCode CLI
 
-### 类型检查
+| 方法 | 端点 | 说明 |
+|------|------|------|
+| GET | `/health` | 服务器健康状态检查 |
+| POST | `/api/opencode/verify` | 验证 API Key 格式 |
+| POST | `/api/opencode/execute` | 执行 CLI 命令 |
+| POST | `/api/opencode/cancel` | 取消正在执行的命令 |
+| GET | `/api/opencode/browse` | 浏览工作目录下的文件和目录 |
+| GET | `/api/opencode/executor-working-dir` | 获取执行器工作目录 |
+| POST | `/api/opencode/mkdir` | 创建目录 |
+| POST | `/api/opencode/workspaces/copy` | 复制工作流 workspace |
 
-```bash
-pnpm run type-check
-```
+### 会话与统计
 
-### 代码检查
+| 方法 | 端点 | 说明 |
+|------|------|------|
+| GET | `/api/opencode/usage` | 获取 API 使用统计 |
+| GET | `/api/opencode/sessions` | 获取会话历史列表 |
+| GET | `/api/opencode/sessions/stats` | 获取会话历史统计信息 |
+| GET | `/api/opencode/sessions/:sessionId` | 获取指定会话的详细信息 |
+| DELETE | `/api/opencode/sessions/:sessionId` | 删除指定会话记录 |
+| DELETE | `/api/opencode/sessions` | 清空所有会话历史 |
 
-```bash
-pnpm run lint
-```
+### 其他模块
 
-### 回归测试 🧪
+| 方法 | 端点 | 说明 |
+|------|------|------|
+| GET/POST | `/api/skills/*` | Skill 管理 |
+| GET/POST | `/api/mcp-plugins/*` | MCP 插件管理 |
+| GET/POST | `/api/workflows/*` | 工作流 CRUD 与执行 |
+| GET | `/api/workflow-descriptions/*` | 工作流描述（轻量列表） |
+| GET/POST | `/api/executions/*` | 执行状态与快照 |
+| GET/POST | `/api/executor-images/*` | 执行器镜像管理 |
 
-项目使用 Vitest 进行测试，覆盖 shared、opencode-cli-sdk、backend 和 frontend。
-
-#### 快速开始
+## 🧪 测试
 
 ```bash
 # 运行所有测试
@@ -283,91 +185,100 @@ pnpm run test:watch
 
 # 带覆盖率报告
 pnpm run test:coverage
+
+# 运行特定包的测试
+pnpm run test:backend           # 仅后端测试
+pnpm run test:frontend          # 仅前端测试
 ```
 
-#### 运行特定包的测试
+## 🔍 代码规范
 
 ```bash
-pnpm run test:backend   # 只测试 Backend
-pnpm run test:frontend  # 只测试 Frontend
-# SDK 测试: pnpm --filter @workspace/opencode-cli-sdk run test
-```
+# 类型检查
+pnpm run type-check
 
-#### 完整验证（类型检查 + Lint + 构建 + 测试）
+# 代码检查
+pnpm run lint
 
-```bash
+# 完整验证（类型检查 + Lint + 构建 + 测试）
 ./scripts/verify.sh
 ```
 
-更多文档见 [docs/README.md](./docs/README.md)。
+## 🏗️ 架构设计
 
-## 开发指南
+### Docker 容器执行模式
 
-扩展与开发新功能的完整说明请参阅 **[docs/EXTENSION_GUIDE.md](./docs/EXTENSION_GUIDE.md)**，包括：
+工作流中的 CLI 节点在独立 Docker 容器中运行，与 backend 进程完全隔离：
 
-- 添加新的 API 端点
-- 添加新的前端页面
-- 共享类型与 Schema
-- 工作流节点扩展
-- 数据库迁移
-
-### 架构优势
-
-#### OpenCode CLI 执行 - Docker 容器模式
-
-工作流中的 CLI 节点和 `/api/opencode/execute` 统一在 **Docker executor 容器** 中执行，与 backend 进程隔离：
-
-```typescript
-// 获取或复用常驻 executor 容器，在容器内执行 opencode 命令
-const { container } = await getOrCreateExecutorContainer();
-const result = await executeInExecutorContainer(container, prompt, options);
+```
+┌─────────────┐     ┌─────────────────┐     ┌──────────────────┐
+│   Frontend  │────▶│     Backend     │────▶│  Executor Docker │
+│  (React)    │     │   (Express)     │     │    Container     │
+└─────────────┘     └─────────────────┘     └──────────────────┘
+                           │                        │
+                           ▼                        ▼
+                    ┌─────────────┐         ┌─────────────────┐
+                    │    MySQL    │         │  OpenCode CLI   │
+                    │  Database   │         │   (isolated)    │
+                    └─────────────┘         └─────────────────┘
 ```
 
+**优势：**
 - ✅ 执行隔离：opencode 在独立容器中运行，不影响 backend 稳定性
 - ✅ 单例复用：同一 executor 容器供多次执行复用，执行结束后不销毁
 - ✅ 共享 workspace：executor 仅挂载 `/app/resources`（与 backend 共享同一宿主机目录）
 - ✅ verify 仅做格式校验，实际验证在 executor 执行时进行
 
-## 特性
+### 技术架构特点
 
-✅ TypeScript 全栈开发
-✅ Monorepo 架构（pnpm workspaces）
-✅ 热模块替换 (HMR)
-✅ 类型安全的 API 调用
-✅ 统一的错误处理
-✅ 响应式设计
-✅ 代码规范检查
-✅ 开发和生产环境配置
-✅ **完整的回归测试套件** - 172 个测试，82% 覆盖率
-✅ **OpenCode CLI SDK 集成** - 完整的 Web 界面支持 AI 辅助编程
-✅ **工作流可视化编辑** - 拖拽式设计和执行 AI 工作流
-✅ **会话管理** - 支持会话 ID 复用和上下文继承
-✅ **代码重用** - 后端基于 opencode-cli-sdk 消除重复代码
+- **Monorepo 架构** - pnpm workspaces 管理多个包
+- **类型安全** - 全栈 TypeScript，Zod schema 校验
+- **状态管理** - Zustand（前端状态）
+- **完整测试** - 157 个测试用例，全部通过
 
-## OpenCode CLI SDK Web 界面 🤖
+## 📚 相关文档
 
-图形化使用 OpenCode（含 MiniMax / 多 Provider）、工作流编排与列表管理。**功能清单、路由、API 表与示例提示词**以 **[packages/frontend/README.md](./packages/frontend/README.md)** 为准（本文不重复）。
+| 文档 | 说明 |
+|------|------|
+| [文档索引](./docs/README.md) | 所有文档的入口 |
+| [前端 README](./packages/frontend/README.md) | 前端功能、路由、API 表 |
+| [OpenCode CLI SDK](./packages/opencode-cli-sdk/README.md) | SDK 使用说明 |
+| [SDK 认证](./packages/opencode-cli-sdk/AUTHENTICATION.md) | 认证配置 |
+| [Dev Container](./.devcontainer/README.md) | 容器开发环境 |
+| [开发指南](./docs/EXTENSION_GUIDE.md) | 扩展开发文档 |
 
-### 快速开始
+## ❓ 常见问题
 
-1. `./scripts/start.sh`（或 `pnpm run dev`）
-2. MiniMax：在 backend `.env` 配置 `MINIMAX_API_KEY`，详见 [OpenCode MiniMax 配置](./docs/opencode-minimax-config.md)
-3. 访问 `http://localhost:8173/workflow`、`/workflows`（端口见前端 README）
+### Q: 「Open in Code Server」显示「文件夹不存在」？
 
-### 相关文档
+Backend 与 Code Server 必须共享同一物理目录。确保 `WORKFLOW_RESOURCES_DIR` 配置正确，默认 `../resources` 使用项目根下的 `resources` 目录。
 
-- [文档索引](./docs/README.md) · [前端 README](./packages/frontend/README.md) · [OpenCode CLI SDK](./packages/opencode-cli-sdk/README.md) · [认证](./packages/opencode-cli-sdk/AUTHENTICATION.md) · [Dev Container](./.devcontainer/README.md)
+### Q: 工作流执行需要 Docker？
 
-### 常见问题（部署与资源）
+**是的**。工作流中的 opencodeCli 节点在独立 Docker 容器中运行，backend 需挂载 `/var/run/docker.sock`。
 
-**「Open in Code Server」显示「文件夹不存在」？**
+- **Docker Compose 部署**：已包含此配置
+- **本地开发**：若无 Docker，工作流执行会失败并提示 "Docker is required for workflow execution"
 
-Backend 与 Code Server 必须共享同一物理目录。若使用 Docker Compose（`./docker_start.sh`），确保 `WORKFLOW_RESOURCES_DIR` 未覆盖，默认 `../resources` 会使用项目根下的 `resources` 目录。若之前使用过固定路径 `/data/project/resources`，可在 `.env` 中设置 `WORKFLOW_RESOURCES_DIR=/data/project/resources` 保持兼容。
+### Q: 如何切换 AI 模型？
 
-**工作流执行需要 Docker？**
+修改 `.env` 中的 `MINIMAX_API_KEY` 和相关配置，详见 [OpenCode MiniMax 配置](./docs/opencode-minimax-config.md)
 
-工作流执行（Workflow 中的 opencodeCli 节点，底层使用 OpenCode CLI）在独立 Docker 容器中运行，backend 需挂载 `/var/run/docker.sock` 并能访问 executor 镜像。Docker Compose 部署已包含此配置；本地开发时若无 Docker，工作流执行会失败并提示 "Docker is required for workflow execution"。
+## 📊 项目状态
 
-## 许可证
+- **测试用例数**：157 个（全部通过）
+- **支持的 AI 模型**：MiniMax-M2.7（默认）
 
-MIT
+## 🤝 贡献
+
+欢迎贡献！请参阅 [开发指南](./docs/EXTENSION_GUIDE.md) 了解如何扩展项目。
+
+## 📄 许可证
+
+MIT License
+
+---
+
+<p align="center">
+  <i>如果您觉得这个项目有帮助，请给个 ⭐ Star 支持一下！</i>
+</p>
