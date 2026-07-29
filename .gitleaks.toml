@@ -1,0 +1,11 @@
+title = "OpenCodeflow Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Whitelisted files and patterns"
+paths = [
+  "(?i)packages/opencode-cli-sdk/(tests|examples)",
+  "(?i)packages/backend/src/__tests__",
+]

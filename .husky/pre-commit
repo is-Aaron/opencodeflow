@@ -1,1 +1,9 @@
+if command -v gitleaks &> /dev/null; then
+  gitleaks detect --source . --log-opts '--cached' -c .gitleaks.toml -v 2>/dev/null
+  if [ $? -eq 1 ]; then
+    echo "⚠️  gitleaks: 检测到可能的密钥泄露，请检查上方的扫描结果"
+    exit 1
+  fi
+fi
+
 pnpm exec lint-staged
