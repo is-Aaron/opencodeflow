@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.{ts,js}"]
+    }
+  },
+  "ignore": ["packages/opencode-cli-sdk/examples/**"],
+  "ignoreDependencies": ["@typescript-eslint/type-utils"]
+}
