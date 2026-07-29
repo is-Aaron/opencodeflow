@@ -2,7 +2,7 @@
  * 基础使用示例
  */
 
-import OpenCodeCliSdk from '../src';
+import { OpenCodeCliSdk } from '../src';
 
 async function main() {
   // 从环境变量获取 API Key

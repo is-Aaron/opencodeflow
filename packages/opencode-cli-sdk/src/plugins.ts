@@ -734,5 +734,3 @@ export function createRateLimitPlugin(
     getResetTime,
   };
 }
-
-export default PluginManager;

@@ -4,7 +4,7 @@
  * 这个示例演示了一个完整的代码质量检查工具
  */
 
-import OpenCodeCliSdk from '@workspace/opencode-cli-sdk';
+import { OpenCodeCliSdk } from '@workspace/opencode-cli-sdk';
 
 import type { OpenCodeCliResult, BatchProcessResult } from '@workspace/opencode-cli-sdk';
 

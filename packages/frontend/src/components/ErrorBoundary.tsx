@@ -273,8 +273,6 @@ const styles: Record<string, React.CSSProperties> = {
 // Exports
 // =============================================================================
 
-export default ErrorBoundary;
-
 /**
  * Higher-order component to wrap a component with an ErrorBoundary
  */

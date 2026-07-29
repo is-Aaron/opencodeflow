@@ -169,4 +169,3 @@ export class WorkflowManager {
 }
 
 export const workflowManager = new WorkflowManager();
-export default WorkflowManager;

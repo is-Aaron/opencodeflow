@@ -10,7 +10,7 @@
  *   pnpm run test:regression
  */
 
-import OpenCodeCliSdk from '../src/index';
+import { OpenCodeCliSdk } from '../src/index';
 import {
   PromptBuilder,
   createPrompt,

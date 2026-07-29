@@ -5,7 +5,7 @@
  * 运行: pnpm exec tsx tests/enhanced-safe.test.ts
  */
 
-import OpenCodeCliSdk from '../src/index';
+import { OpenCodeCliSdk } from '../src/index';
 import { PromptBuilder, createCodeReviewPrompt, createRefactorPrompt } from '../src/prompt-builder';
 import * as utils from '../src/utils';
 
@@ -217,7 +217,7 @@ console.log('╚═════════════════════�
   });
 
   // 总结
-  console.log('\n' + '═'.repeat(60));
+  console.log(`\n${'═'.repeat(60)}`);
   console.log('📊 增强测试总结');
   console.log('═'.repeat(60));
 

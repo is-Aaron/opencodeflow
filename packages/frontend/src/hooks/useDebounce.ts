@@ -251,5 +251,3 @@ export function useDebounceWithPending<T>(
 
   return { debouncedValue, isPending };
 }
-
-export default useDebounce;

@@ -2,7 +2,7 @@
  * 图像分析示例
  */
 
-import OpenCodeCliSdk from '../src';
+import { OpenCodeCliSdk } from '../src';
 
 async function analyzeDesignImplementation() {
   const apiKey = process.env.MINIMAX_API_KEY;

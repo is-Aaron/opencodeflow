@@ -2,7 +2,7 @@
  * 会话管理示例
  */
 
-import OpenCodeCliSdk from '../src';
+import { OpenCodeCliSdk } from '../src';
 
 async function sessionDemo() {
   const apiKey = process.env.MINIMAX_API_KEY;

@@ -441,5 +441,3 @@ export function composeMiddlewares(...middlewares: Middleware[]): Middleware {
     await composed();
   };
 }
-
-export default MiddlewareChain;

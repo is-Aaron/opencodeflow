@@ -246,6 +246,3 @@ export type {
   PluginRegistrationOptions,
   RetryConfig,
 } from './plugins';
-
-// 默认导出
-export default OpenCodeCliSdk;

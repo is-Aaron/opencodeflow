@@ -2,7 +2,7 @@
  * 批量处理示例
  */
 
-import OpenCodeCliSdk from '../src';
+import { OpenCodeCliSdk } from '../src';
 
 async function batchAddComments() {
   const apiKey = process.env.MINIMAX_API_KEY;
