@@ -20,6 +20,7 @@
     "build:frontend": "pnpm --filter frontend run build",
     "start:backend": "pnpm --filter backend run start",
     "lint": "pnpm -r run lint",
+    "format": "prettier --write .",
     "format:check": "prettier --check .",
     "type-check": "pnpm run build:base && pnpm -r run type-check",
     "test": "vitest run",
@@ -55,23 +56,11 @@
   },
   "packageManager": "pnpm@9.15.0",
   "lint-staged": {
-    "packages/backend/src/**/*.ts": [
+    "*.{ts,tsx,js,jsx,cjs,mjs}": [
       "eslint --fix",
       "prettier --write"
     ],
-    "packages/frontend/src/**/*.{ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "packages/shared/src/**/*.ts": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "packages/opencode-cli-sdk/src/**/*.ts": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,md}": [
+    "*.{json,md,css,html,yml,yaml}": [
       "prettier --write"
     ]
   }

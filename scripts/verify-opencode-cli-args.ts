@@ -39,7 +39,7 @@ function buildOpenCodeArgs(prompt: string, options: Options): string[] {
 }
 
 // 官方文档 run 命令支持的 flags (https://opencode.ai/docs/cli)
-const OFFICIAL_RUN_FLAGS = [
+const _OFFICIAL_RUN_FLAGS = [
   '--command',
   '--continue',
   '-c',

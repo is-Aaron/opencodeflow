@@ -29,6 +29,8 @@ export default [
       '**/.vscode/**',
       '**/.opencode/**',
       '**/coverage/**',
+      // vitest HTML 测试报告产物（已 gitignore，无需 lint）
+      'html/**',
       '**/*.d.ts',
       '**/vite.config.ts',
     ],
@@ -260,6 +262,8 @@ export default [
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
       '@typescript-eslint/naming-convention': 'off',
+      // 脚本式回归测试（tsx 直接运行）合理使用 require() 做懒加载/条件加载
+      '@typescript-eslint/no-require-imports': 'off',
       'no-console': 'off',
     },
   },

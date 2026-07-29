@@ -9,8 +9,8 @@
  *   pnpm run test:regression
  */
 
-import * as http from 'http';
 import { DEFAULT_MODEL } from '@workspace/shared';
+
 import {
   recordSession,
   getSessionHistory,
@@ -80,18 +80,6 @@ function assertEquals<T>(actual: T, expected: T, message?: string) {
 function assertNotNull<T>(value: T | null | undefined, message?: string) {
   if (value === null || value === undefined) {
     throw new Error(message || '值不应为 null 或 undefined');
-  }
-}
-
-async function assertAsyncThrows(fn: () => Promise<void>, message?: string) {
-  let threw = false;
-  try {
-    await fn();
-  } catch {
-    threw = true;
-  }
-  if (!threw) {
-    throw new Error(message || '期望抛出异步异常但没有抛出');
   }
 }
 
@@ -379,7 +367,7 @@ async function runRegressionTests() {
 // ==========================================
 
 function printSummary() {
-  console.log('\n' + '═'.repeat(60));
+  console.log(`\n${'═'.repeat(60)}`);
   console.log('📊 测试结果汇总');
   console.log('═'.repeat(60));
 
@@ -408,7 +396,7 @@ function printSummary() {
 
   // 失败详情
   if (failed.length > 0) {
-    console.log('\n' + '═'.repeat(60));
+    console.log(`\n${'═'.repeat(60)}`);
     console.log('❌ 失败的测试:');
     console.log('═'.repeat(60));
     failed.forEach((r) => {
@@ -418,7 +406,7 @@ function printSummary() {
     });
   }
 
-  console.log('\n' + '═'.repeat(60));
+  console.log(`\n${'═'.repeat(60)}`);
 
   // 退出码
   if (failed.length > 0) {

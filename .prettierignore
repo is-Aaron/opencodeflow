@@ -5,6 +5,10 @@ dist/
 build/
 coverage/
 
+# 测试产物（已 gitignore）
+html/
+test-results.json
+
 # 锁文件
 package-lock.json
 yarn.lock

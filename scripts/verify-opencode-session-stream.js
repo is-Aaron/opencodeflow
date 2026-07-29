@@ -87,7 +87,7 @@ async function main() {
   let container;
   try {
     container = docker.getContainer(containerName);
-  } catch (e) {
+  } catch {
     console.error('Container not found:', containerName);
     console.log(
       'Available:',

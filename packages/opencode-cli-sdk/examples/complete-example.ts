@@ -4,7 +4,9 @@
  * 这个示例演示了一个完整的代码质量检查工具
  */
 
-import OpenCodeCliSdk, { OpenCodeCliResult, BatchProcessResult } from '@workspace/opencode-cli-sdk';
+import OpenCodeCliSdk from '@workspace/opencode-cli-sdk';
+
+import type { OpenCodeCliResult, BatchProcessResult } from '@workspace/opencode-cli-sdk';
 
 /**
  * 代码质量检查工具类
@@ -73,7 +75,6 @@ class CodeQualityChecker {
   async modernizeLegacyCode(files: string[]): Promise<BatchProcessResult[]> {
     console.log(`🔧 开始重构 ${files.length} 个文件...\n`);
 
-    let completed = 0;
     const results = await this.sdk.ops.batchProcess(
       files,
       '将此代码重构为现代 ES6+ 语法，使用 async/await、箭头函数、解构等特性',
@@ -83,7 +84,6 @@ class CodeQualityChecker {
         force: true,
         continueOnError: true,
         onProgress: (done, total, current) => {
-          completed = done;
           const percentage = ((done / total) * 100).toFixed(1);
           console.log(`[${percentage}%] ${current.file}`);
 
@@ -116,7 +116,7 @@ class CodeQualityChecker {
 
     // 1. 分析设计稿
     console.log('1️⃣ 分析设计稿...');
-    const designAnalysis = await this.sdk.ops.analyzeImage([designFile], {
+    await this.sdk.ops.analyzeImage([designFile], {
       analysisType: 'custom',
       customInstruction:
         '详细描述这个UI设计的：1. 布局结构 2. 颜色方案 3. 间距和对齐 4. 字体和大小 5. 关键UI元素',

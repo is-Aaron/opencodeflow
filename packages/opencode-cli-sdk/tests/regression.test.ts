@@ -11,14 +11,14 @@
  */
 
 import OpenCodeCliSdk from '../src/index';
-import { PromptBuilder } from '../src/prompt-builder';
-import * as utils from '../src/utils';
 import {
+  PromptBuilder,
   createPrompt,
   createCodeReviewPrompt,
   createImageAnalysisPrompt,
   createRefactorPrompt,
 } from '../src/prompt-builder';
+import * as utils from '../src/utils';
 
 // ==========================================
 // 测试工具函数
@@ -82,18 +82,6 @@ function assertDeepEquals(actual: any, expected: any, message?: string) {
   const expectedJson = JSON.stringify(expected);
   if (actualJson !== expectedJson) {
     throw new Error(message || `期望 ${expectedJson}, 实际 ${actualJson}`);
-  }
-}
-
-function assertThrows(fn: () => void, message?: string) {
-  let threw = false;
-  try {
-    fn();
-  } catch {
-    threw = true;
-  }
-  if (!threw) {
-    throw new Error(message || '期望抛出异常但没有抛出');
   }
 }
 
@@ -1001,7 +989,7 @@ async function runRegressionTests() {
   })();
 
   await test('10.3 全局日志器', () => {
-    const { getLogger, setLogger, NoopLogger, ConsoleLogger } = require('../src/logger');
+    const { getLogger, setLogger, ConsoleLogger } = require('../src/logger');
 
     const originalLogger = getLogger();
 
@@ -1058,7 +1046,7 @@ async function runRegressionTests() {
 // ==========================================
 
 function printSummary() {
-  console.log('\n' + '═'.repeat(60));
+  console.log(`\n${'═'.repeat(60)}`);
   console.log('📊 测试结果汇总');
   console.log('═'.repeat(60));
 
@@ -1087,7 +1075,7 @@ function printSummary() {
 
   // 失败详情
   if (failed.length > 0) {
-    console.log('\n' + '═'.repeat(60));
+    console.log(`\n${'═'.repeat(60)}`);
     console.log('❌ 失败的测试:');
     console.log('═'.repeat(60));
     failed.forEach((r) => {
@@ -1097,7 +1085,7 @@ function printSummary() {
     });
   }
 
-  console.log('\n' + '═'.repeat(60));
+  console.log(`\n${'═'.repeat(60)}`);
 
   // 退出码
   if (failed.length > 0) {
