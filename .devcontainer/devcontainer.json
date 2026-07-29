@@ -62,7 +62,7 @@
         "pkief.material-icon-theme"
       ],
 
-      // VS Code 设置
+      // VS Code 设置（与 .vscode/settings.json 内容重复属 Dev Container 机制要求，修改时请两边同步）
       "settings": {
         // 编辑器设置
         "editor.formatOnSave": true,
@@ -89,7 +89,7 @@
 
         // ESLint 设置
         "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
-        "eslint.workingDirectories": ["packages/frontend", "packages/backend"],
+        "eslint.workingDirectories": [{ "mode": "auto" }],
 
         // Prettier 设置
         "[javascript]": {
