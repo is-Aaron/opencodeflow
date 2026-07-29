@@ -14,14 +14,14 @@
 
 ## 🛠️ 技术栈
 
-| 层级 | 技术 |
-|------|------|
-| **前端** | React 18、Vite、TypeScript、React Router、ReactFlow (@xyflow/react)、Fetch API |
-| **后端** | Express、TypeScript、Node.js、tsx、opencode-cli-sdk |
-| **共享层** | shared（类型/Schema/常量/错误类） |
-| **独立包** | opencode-cli-sdk（可独立使用的 npm 包） |
-| **数据库** | MySQL（工作流持久化） |
-| **容器化** | Docker（CLI 执行环境隔离） |
+| 层级       | 技术                                                                           |
+| ---------- | ------------------------------------------------------------------------------ |
+| **前端**   | React 18、Vite、TypeScript、React Router、ReactFlow (@xyflow/react)、Fetch API |
+| **后端**   | Express、TypeScript、Node.js、tsx、opencode-cli-sdk                            |
+| **共享层** | shared（类型/Schema/常量/错误类）                                              |
+| **独立包** | opencode-cli-sdk（可独立使用的 npm 包）                                        |
+| **数据库** | MySQL（工作流持久化）                                                          |
+| **容器化** | Docker（CLI 执行环境隔离）                                                     |
 
 ## 📁 项目结构
 
@@ -141,38 +141,38 @@ VITE_API_BASE_URL=/api
 
 ### OpenCode CLI
 
-| 方法 | 端点 | 说明 |
-|------|------|------|
-| GET | `/health` | 服务器健康状态检查 |
-| POST | `/api/opencode/verify` | 验证 API Key 格式 |
-| POST | `/api/opencode/execute` | 执行 CLI 命令 |
-| POST | `/api/opencode/cancel` | 取消正在执行的命令 |
-| GET | `/api/opencode/browse` | 浏览工作目录下的文件和目录 |
-| GET | `/api/opencode/executor-working-dir` | 获取执行器工作目录 |
-| POST | `/api/opencode/mkdir` | 创建目录 |
-| POST | `/api/opencode/workspaces/copy` | 复制工作流 workspace |
+| 方法 | 端点                                 | 说明                       |
+| ---- | ------------------------------------ | -------------------------- |
+| GET  | `/health`                            | 服务器健康状态检查         |
+| POST | `/api/opencode/verify`               | 验证 API Key 格式          |
+| POST | `/api/opencode/execute`              | 执行 CLI 命令              |
+| POST | `/api/opencode/cancel`               | 取消正在执行的命令         |
+| GET  | `/api/opencode/browse`               | 浏览工作目录下的文件和目录 |
+| GET  | `/api/opencode/executor-working-dir` | 获取执行器工作目录         |
+| POST | `/api/opencode/mkdir`                | 创建目录                   |
+| POST | `/api/opencode/workspaces/copy`      | 复制工作流 workspace       |
 
 ### 会话与统计
 
-| 方法 | 端点 | 说明 |
-|------|------|------|
-| GET | `/api/opencode/usage` | 获取 API 使用统计 |
-| GET | `/api/opencode/sessions` | 获取会话历史列表 |
-| GET | `/api/opencode/sessions/stats` | 获取会话历史统计信息 |
-| GET | `/api/opencode/sessions/:sessionId` | 获取指定会话的详细信息 |
-| DELETE | `/api/opencode/sessions/:sessionId` | 删除指定会话记录 |
-| DELETE | `/api/opencode/sessions` | 清空所有会话历史 |
+| 方法   | 端点                                | 说明                   |
+| ------ | ----------------------------------- | ---------------------- |
+| GET    | `/api/opencode/usage`               | 获取 API 使用统计      |
+| GET    | `/api/opencode/sessions`            | 获取会话历史列表       |
+| GET    | `/api/opencode/sessions/stats`      | 获取会话历史统计信息   |
+| GET    | `/api/opencode/sessions/:sessionId` | 获取指定会话的详细信息 |
+| DELETE | `/api/opencode/sessions/:sessionId` | 删除指定会话记录       |
+| DELETE | `/api/opencode/sessions`            | 清空所有会话历史       |
 
 ### 其他模块
 
-| 方法 | 端点 | 说明 |
-|------|------|------|
-| GET/POST | `/api/skills/*` | Skill 管理 |
-| GET/POST | `/api/mcp-plugins/*` | MCP 插件管理 |
-| GET/POST | `/api/workflows/*` | 工作流 CRUD 与执行 |
-| GET | `/api/workflow-descriptions/*` | 工作流描述（轻量列表） |
-| GET/POST | `/api/executions/*` | 执行状态与快照 |
-| GET/POST | `/api/executor-images/*` | 执行器镜像管理 |
+| 方法     | 端点                           | 说明                   |
+| -------- | ------------------------------ | ---------------------- |
+| GET/POST | `/api/skills/*`                | Skill 管理             |
+| GET/POST | `/api/mcp-plugins/*`           | MCP 插件管理           |
+| GET/POST | `/api/workflows/*`             | 工作流 CRUD 与执行     |
+| GET      | `/api/workflow-descriptions/*` | 工作流描述（轻量列表） |
+| GET/POST | `/api/executions/*`            | 执行状态与快照         |
+| GET/POST | `/api/executor-images/*`       | 执行器镜像管理         |
 
 ## 🧪 测试
 
@@ -224,6 +224,7 @@ pnpm run lint
 ```
 
 **优势：**
+
 - ✅ 执行隔离：opencode 在独立容器中运行，不影响 backend 稳定性
 - ✅ 单例复用：同一 executor 容器供多次执行复用，执行结束后不销毁
 - ✅ 共享 workspace：executor 仅挂载 `/app/resources`（与 backend 共享同一宿主机目录）
@@ -238,14 +239,14 @@ pnpm run lint
 
 ## 📚 相关文档
 
-| 文档 | 说明 |
-|------|------|
-| [文档索引](./docs/README.md) | 所有文档的入口 |
-| [前端 README](./packages/frontend/README.md) | 前端功能、路由、API 表 |
-| [OpenCode CLI SDK](./packages/opencode-cli-sdk/README.md) | SDK 使用说明 |
-| [SDK 认证](./packages/opencode-cli-sdk/AUTHENTICATION.md) | 认证配置 |
-| [Dev Container](./.devcontainer/README.md) | 容器开发环境 |
-| [开发指南](./docs/EXTENSION_GUIDE.md) | 扩展开发文档 |
+| 文档                                                      | 说明                   |
+| --------------------------------------------------------- | ---------------------- |
+| [文档索引](./docs/README.md)                              | 所有文档的入口         |
+| [前端 README](./packages/frontend/README.md)              | 前端功能、路由、API 表 |
+| [OpenCode CLI SDK](./packages/opencode-cli-sdk/README.md) | SDK 使用说明           |
+| [SDK 认证](./packages/opencode-cli-sdk/AUTHENTICATION.md) | 认证配置               |
+| [Dev Container](./.devcontainer/README.md)                | 容器开发环境           |
+| [开发指南](./docs/EXTENSION_GUIDE.md)                     | 扩展开发文档           |
 
 ## ❓ 常见问题
 

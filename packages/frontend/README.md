@@ -8,14 +8,14 @@
 
 ### 核心页面
 
-| 页面 | 路径 | 功能 |
-|------|------|------|
-| **工作流编辑器** | `/workflow` | 拖拽式设计和执行 AI 工作流 |
-| **工作流列表** | `/workflows` | 管理和查看所有工作流 |
-| **Skill 管理** | `/skills` | 管理共享 Skill |
-| **MCP 插件** | `/mcp-plugins` | 管理 MCP 插件配置 |
-| **执行器镜像** | `/executor-images` | 管理 Docker 执行器镜像 |
-| **执行历史** | `/execution-history` | 查看工作流执行记录和快照 |
+| 页面             | 路径                 | 功能                       |
+| ---------------- | -------------------- | -------------------------- |
+| **工作流编辑器** | `/workflow`          | 拖拽式设计和执行 AI 工作流 |
+| **工作流列表**   | `/workflows`         | 管理和查看所有工作流       |
+| **Skill 管理**   | `/skills`            | 管理共享 Skill             |
+| **MCP 插件**     | `/mcp-plugins`       | 管理 MCP 插件配置          |
+| **执行器镜像**   | `/executor-images`   | 管理 Docker 执行器镜像     |
+| **执行历史**     | `/execution-history` | 查看工作流执行记录和快照   |
 
 ### CLI 执行器 (`/workflow`)
 
@@ -66,26 +66,26 @@ pnpm run dev
 
 后端提供以下 API 端点：
 
-| 方法 | 端点 | 说明 |
-|------|------|------|
-| POST | `/api/opencode/verify` | 检查 MINIMAX_API_KEY 是否已配置 |
-| POST | `/api/opencode/execute` | 执行 CLI 命令 |
-| POST | `/api/opencode/cancel` | 取消正在执行的命令 |
-| GET | `/api/opencode/usage` | 获取使用统计 |
-| GET | `/api/opencode/sessions` | 获取会话历史列表 |
-| GET | `/api/opencode/sessions/stats` | 获取会话统计信息 |
-| GET | `/api/opencode/sessions/:sessionId` | 获取会话详情 |
-| DELETE | `/api/opencode/sessions/:sessionId` | 删除指定会话 |
-| DELETE | `/api/opencode/sessions` | 清空所有会话历史 |
+| 方法   | 端点                                | 说明                            |
+| ------ | ----------------------------------- | ------------------------------- |
+| POST   | `/api/opencode/verify`              | 检查 MINIMAX_API_KEY 是否已配置 |
+| POST   | `/api/opencode/execute`             | 执行 CLI 命令                   |
+| POST   | `/api/opencode/cancel`              | 取消正在执行的命令              |
+| GET    | `/api/opencode/usage`               | 获取使用统计                    |
+| GET    | `/api/opencode/sessions`            | 获取会话历史列表                |
+| GET    | `/api/opencode/sessions/stats`      | 获取会话统计信息                |
+| GET    | `/api/opencode/sessions/:sessionId` | 获取会话详情                    |
+| DELETE | `/api/opencode/sessions/:sessionId` | 删除指定会话                    |
+| DELETE | `/api/opencode/sessions`            | 清空所有会话历史                |
 
 ## 技术栈
 
-| 层级 | 技术 |
-|------|------|
-| **UI 框架** | React 18、TypeScript |
-| **构建工具** | Vite |
-| **路由** | React Router |
-| **状态管理** | Zustand |
+| 层级             | 技术                      |
+| ---------------- | ------------------------- |
+| **UI 框架**      | React 18、TypeScript      |
+| **构建工具**     | Vite                      |
+| **路由**         | React Router              |
+| **状态管理**     | Zustand                   |
 | **工作流可视化** | ReactFlow (@xyflow/react) |
 
 ## 目录结构

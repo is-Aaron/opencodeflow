@@ -236,7 +236,10 @@
   border: 1px solid var(--border-color);
   border-radius: 12px;
   cursor: pointer;
-  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
 }
 
 button.exec-history-panel__item {
@@ -512,7 +515,6 @@ button.exec-history-panel__item {
   color: #4b5563;
   margin-bottom: 8px;
 }
-
 
 .exec-history-detail__summary {
   margin-bottom: 20px;

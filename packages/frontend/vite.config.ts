@@ -17,8 +17,7 @@ const defaultDevApiProxyTarget = existsSync('/.dockerenv')
   ? 'http://host.docker.internal:28143'
   : 'http://localhost:8934';
 
-const devApiProxyTarget =
-  process.env.VITE_DEV_PROXY_TARGET || defaultDevApiProxyTarget;
+const devApiProxyTarget = process.env.VITE_DEV_PROXY_TARGET || defaultDevApiProxyTarget;
 
 // https://vitejs.dev/config/
 export default defineConfig({

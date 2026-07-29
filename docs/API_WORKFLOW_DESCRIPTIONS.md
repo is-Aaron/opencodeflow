@@ -26,10 +26,10 @@ http://localhost:28133
 
 只返回 **id、名称、描述、时间**，不拉取完整工作流定义，速度较快。
 
-| 项目     | 说明                                                    |
-| -------- | ------------------------------------------------------- |
-| 方法     | `GET`                                                   |
-| 路径     | `/api/workflow-descriptions`                            |
+| 项目     | 说明                                               |
+| -------- | -------------------------------------------------- |
+| 方法     | `GET`                                              |
+| 路径     | `/api/workflow-descriptions`                       |
 | 示例 URL | `http://localhost:28133/api/workflow-descriptions` |
 
 **成功时**（HTTP `200`）响应中的数组字段为 **`workflowDescriptions`**，每项包含：
@@ -119,10 +119,10 @@ curl -sS -X POST \
 
 执行是异步的，需用 **`jobId`** **轮询**同一接口，直到任务结束。
 
-| 项目 | 说明                                                      |
-| ---- | --------------------------------------------------------- |
-| 方法 | `GET`                                                     |
-| 路径 | `/api/workflows/jobs/{jobId}`                             |
+| 项目 | 说明                                                 |
+| ---- | ---------------------------------------------------- |
+| 方法 | `GET`                                                |
+| 路径 | `/api/workflows/jobs/{jobId}`                        |
 | 示例 | `http://localhost:28133/api/workflows/jobs/job-xxxx` |
 
 注意路径是 **`/api/workflows/jobs/...`**（中间有 **`workflows`**），不是 `/api/jobs/...`。

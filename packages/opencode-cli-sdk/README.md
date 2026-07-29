@@ -3,6 +3,7 @@
 一个功能完整的 TypeScript SDK，用于封装 OpenCode CLI，提供类型安全的 API 调用、提示词构建、文件引用和各种高级操作。
 
 > **重要提示**:
+>
 > - 使用前请确保已安装 OpenCode CLI（`curl -fsSL https://opencode.ai/install | bash`）
 > - 支持两种认证方式：已登录账号（`opencode auth login`）或提供 API Key（OpenCodeflow 使用 `MINIMAX_API_KEY`）
 > - 详见 [认证指南](./AUTHENTICATION.md)
@@ -199,25 +200,25 @@ const sandboxResult = await sdk.executeStream('运行危险操作', () => {}, {
 
 ### 主要方法
 
-| 方法 | 说明 |
-|------|------|
-| `executeStream()` | 流式执行 |
+| 方法              | 说明                              |
+| ----------------- | --------------------------------- |
+| `executeStream()` | 流式执行                          |
 | `resumeSession()` | 恢复会话（`listSessions` 已废弃） |
 
 ### 操作方法 (`sdk.ops.*`)
 
-| 方法 | 说明 |
-|------|------|
-| `analyzeCode()` | 分析代码 |
-| `reviewCode()` | 代码审查 |
-| `refactorCode()` | 重构代码 |
-| `addComments()` | 添加注释 |
-| `formatCode()` | 格式化 |
-| `fixIssues()` | 修复问题 |
+| 方法              | 说明     |
+| ----------------- | -------- |
+| `analyzeCode()`   | 分析代码 |
+| `reviewCode()`    | 代码审查 |
+| `refactorCode()`  | 重构代码 |
+| `addComments()`   | 添加注释 |
+| `formatCode()`    | 格式化   |
+| `fixIssues()`     | 修复问题 |
 | `generateTests()` | 生成测试 |
-| `analyzeImage()` | 图像分析 |
+| `analyzeImage()`  | 图像分析 |
 | `compareImages()` | 图像比较 |
-| `batchProcess()` | 批量处理 |
+| `batchProcess()`  | 批量处理 |
 | `securityAudit()` | 安全审计 |
 
 ### 常用选项
